@@ -6,7 +6,16 @@ public class SearchForYourOrganisationPage(ScenarioContext context) : EmployerPo
 {
     public override async Task VerifyPage()
     {
-         await retryHelper.RetryAfterGGPayeLoginPage(async () => await Assertions.Expect(page.Locator("label")).ToContainTextAsync("Search for your organisation", new LocatorAssertionsToContainTextOptions { Timeout = 60000 }), ReloadPageAsync);
+        await retryHelper.RetryAfterGGPayeLoginPage(
+           async () =>
+           {
+               await Assertions.Expect(page.Locator("label")).ToContainTextAsync("Search for your organisation", new LocatorAssertionsToContainTextOptions { Timeout = 60000 });
+           },
+        async () =>
+        {
+            objectContext.SetDebugInformation($"Reload page with Title: '{await page.TitleAsync()}'");
+            return await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.Commit, Timeout = 60000 });
+        });
     }
 
     public async Task<SelectYourOrganisationPage> SearchForAnOrganisation(OrgType orgType = OrgType.Default)
