@@ -1,6 +1,4 @@
-﻿using static SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.VenueAndDelivery_ApprenticeshipUnitPage;
-
-namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
+﻿namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 
 public class ManageAnAppUnitPage(ScenarioContext context, string appUnitName) : ManagingStandardsBasePage(context)
 {
@@ -9,11 +7,11 @@ public class ManageAnAppUnitPage(ScenarioContext context, string appUnitName) : 
         await Assertions.Expect(page.Locator("h1")).ToContainTextAsync(appUnitName);
     }
 
-    public async Task<AreyouSureDeleteAppUnitPage> ClickDeleteAnApprenticeshipUnit()
+    public async Task<AreYouSureDeleteAppUnitPage> ClickDeleteAnApprenticeshipUnit()
     {
         await page.GetByRole(AriaRole.Link, new() { Name = "Delete apprenticeship unit" }).ClickAsync();
 
-        return await VerifyPageAsync(() => new AreyouSureDeleteAppUnitPage(context));
+        return await VerifyPageAsync(() => new AreYouSureDeleteAppUnitPage(context));
     }
 
     public async Task<ManageYourAppUnitPage> GoToManageYourAppUnitPage()

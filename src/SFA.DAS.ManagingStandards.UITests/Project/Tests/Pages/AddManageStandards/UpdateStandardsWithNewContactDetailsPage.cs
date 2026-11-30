@@ -1,9 +1,7 @@
-﻿using SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
+﻿namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 
-namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages;
-public partial class VenueAndDelivery_ApprenticeshipUnitPage
-{
-    public class UpdateStandardsWithNewContactDetailsPage(ScenarioContext context) : ManagingStandardsBasePage(context)
+
+    public class UpdateStandardsWithNewContactDetailsPage(ScenarioContext context) : VenueAndDelivery_ApprenticeshipUnitPage(context)
     {
         public override async Task VerifyPage()
         {
@@ -27,5 +25,3 @@ public partial class VenueAndDelivery_ApprenticeshipUnitPage
             return await VerifyPageAsync(() => new UpdateContactDetailsStandardPage(context));
         }
     }
-
-}

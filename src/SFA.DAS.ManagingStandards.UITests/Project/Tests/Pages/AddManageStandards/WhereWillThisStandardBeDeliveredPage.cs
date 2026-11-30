@@ -64,7 +64,7 @@ public class WhereWillThisAppUnitBeDeliveredPage(ScenarioContext context): Manag
         return await VerifyPageAsync(() => new VenueAndDelivery_ApprenticeshipUnitPage(context));
     }
 
-    public async Task<AddAstandardPage> ConfirmOnline_AddApprenticeshipUnit(string standardname)
+    public async Task<AddAStandardPage> ConfirmOnline_AddApprenticeshipUnit(string standardname)
     {
         var option = page.Locator("input[type='checkbox'][value='Online']").First;
 
@@ -72,7 +72,7 @@ public class WhereWillThisAppUnitBeDeliveredPage(ScenarioContext context): Manag
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Continue" }).ClickAsync();
 
-        return await VerifyPageAsync(() => new AddAstandardPage(context, standardname));
+        return await VerifyPageAsync(() => new AddAStandardPage(context, standardname));
     }
 }
 

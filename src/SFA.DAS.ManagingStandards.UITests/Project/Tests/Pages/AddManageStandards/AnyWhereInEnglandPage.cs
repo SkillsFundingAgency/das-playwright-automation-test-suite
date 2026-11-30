@@ -16,13 +16,13 @@ public class AnyWhereInEnglandPage(ScenarioContext context) : ManagingStandardsB
         return await VerifyPageAsync(() => new ManageAStandard_TeacherPage(context));
     }
 
-    public async Task<AddAstandardPage> YesDeliverAnyWhereInEngland_AddStandard(string standardname)
+    public async Task<AddAStandardPage> YesDeliverAnyWhereInEngland_AddStandard(string standardname)
     {
         await page.GetByRole(AriaRole.Radio, new() { Name = "Yes, I can deliver training" }).CheckAsync();
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Continue" }).ClickAsync();
 
-        return await VerifyPageAsync(() => new AddAstandardPage(context, standardname));
+        return await VerifyPageAsync(() => new AddAStandardPage(context, standardname));
     }
 
     public async Task<WhereCanYouDeliverTrainingPage> NoDeliverAnyWhereInEngland()

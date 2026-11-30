@@ -1,5 +1,4 @@
-﻿using SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
-namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages;
+﻿namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 
     public class VenueAddedPage(ScenarioContext context) : ManagingStandardsBasePage(context)
     {
