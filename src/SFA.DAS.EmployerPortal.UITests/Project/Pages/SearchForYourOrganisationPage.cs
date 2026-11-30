@@ -6,7 +6,7 @@ public class SearchForYourOrganisationPage(ScenarioContext context) : EmployerPo
 {
     public override async Task VerifyPage()
     {
-        await Assertions.Expect(page.Locator("label")).ToContainTextAsync("Search for your organisation");
+         await retryHelper.RetryAfterGGPayeLoginPage(async () => await Assertions.Expect(page.Locator("label")).ToContainTextAsync("Search for your organisation", new LocatorAssertionsToContainTextOptions { Timeout = 60000 }), ReloadPageAsync);
     }
 
     public async Task<SelectYourOrganisationPage> SearchForAnOrganisation(OrgType orgType = OrgType.Default)
