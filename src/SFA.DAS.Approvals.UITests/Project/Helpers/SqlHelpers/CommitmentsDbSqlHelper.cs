@@ -75,8 +75,8 @@ namespace SFA.DAS.Approvals.UITests.Project.Helpers.SqlHelpers
             apprenticeship.TrainingDetails.StartDate = Convert.ToDateTime(details[9]);
             apprenticeship.TrainingDetails.EndDate = Convert.ToDateTime(details[10]);
             apprenticeship.TrainingDetails.TotalPrice = Convert.ToInt32(details[11]);
-            apprenticeship.TrainingDetails.TrainingPrice = Convert.ToInt32(details[12]);
-            apprenticeship.TrainingDetails.EpaoPrice = Convert.ToInt32(details[13]);
+            apprenticeship.TrainingDetails.TrainingPrice = (details[12].ToString() == "") ? 0 : Convert.ToInt32(details[12]);
+            apprenticeship.TrainingDetails.EpaoPrice = (details[13].ToString() == "") ? 0 : Convert.ToInt32(details[13]);
             apprenticeship.TrainingDetails.AcademicYear = AcademicYearDatesHelper.GetCurrentAcademicYear();
             apprenticeship.TrainingDetails.ConsumerReference = details[14];
             apprenticeship.TrainingDetails.CourseTitle = details[15];
