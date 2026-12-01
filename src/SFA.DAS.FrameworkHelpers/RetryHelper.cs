@@ -9,6 +9,11 @@ public class RetryHelper(ScenarioInfo scenarioInfo, ObjectContext objectContext)
 {
     private readonly string _title = scenarioInfo.Title;
 
+    public async Task RetryAfterGGPayeLoginPage<T>(Func<Task> func, Func<Task<T>> retryfunc)
+    {
+        await RetryOnException(func, RetryTimeOut.GetTimeSpan([5, 5]), retryfunc);
+    }
+
     public async Task RetryOnEmpHomePage<T>(Func<Task> func, Func<Task<T>> retryfunc)
     {
         await RetryOnException(func, RetryTimeOut.GetTimeSpan([5, 8, 13]), retryfunc);
