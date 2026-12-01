@@ -1,6 +1,15 @@
 ﻿Feature: AP_CoC_01_RulesEngineForSingleChangeOnLiveRecord
 
-A short summary of the feature
+Data Requirements:
+	- Employer Account: <PostApprovalsLevyUser>
+	- Provider Account: <ProviderConfig>
+	- FirstName:DoNotUse_TestData
+	- LastName: CoCApprentice1
+	- ULN: any
+	- StartDate: '2026-10-15'		<--- if changed, update the value in the scenario below as well
+	- EndDate: '2029-10-01'			<--- if changed, update the value in the scenario below as well
+	- Training Course: Standard training course
+
 
 #Note:	This test is only to validate the rules engine for single change of circumstance request.
 #		db and UI validation are not in scope of this test. 
@@ -13,8 +22,10 @@ Scenario: AP_CoC_01_Rules Engine For Single Change on LIVE record
 	Then the response is as per table below		
 		| changeType			| old        | new        | responseCode | responseBody                                                                        |
 		| PlannedEndDate		| 2029-10-01 | 2028-10-15 |          201 | AutoApproved				                                                           |
-		| StartDate				| 2026-09-09 | 2027-09-09 |          201 | EmployerApprovalRequested                                                           |
-		| StartDate				| 2026-09-09 | 2026-08-08 |          201 | EmployerApprovalRequested                                                           |
-		| StartDate				| 2026-09-09 | 2026-09-09 |          400 | New and Old values cannot be the same                                               |
-		| StartDate				| 2026-09-09 | 2028-08-01 |          201 | The start date must be no later than one year after the end of the current teaching |
+		| StartDate				| 2026-09-09 | 2026-10-01 |          201 | AutoApproved					                                                       |
+		| StartDate				| 2026-10-15 | 2026-09-15 |          201 | EmployerApprovalRequested                                                           |
+		| StartDate				| 2026-10-15 | 2026-08-15 |          201 | EmployerApprovalRequested                                                           |
+		| StartDate				| 2026-10-15 | 2026-10-15 |          400 | New and Old values cannot be the same                                               |		
+		| StartDate				| 2026-10-15 | 2028-10-01 |          201 | The start date must be no later than one year after the end of the current teaching |
+		| StartDate				| 2026-10-15 | 2025-10-15 |          201 | The earliest start date you can use is 08 2026				                                                       |
 		

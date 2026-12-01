@@ -402,6 +402,7 @@ namespace SFA.DAS.Approvals.UITests.Project.Steps
             var providerConfig = context.GetProviderConfig<ProviderConfig>();
             Apprenticeship apprenticeship = await apprenticeDataHelper.CreateEmptyCohortObject(employerType, providerConfig);
             apprenticeship = await commitmentsDbSqlHelper.GetApprenticeDetailsFromCommitmentsDb(apprenticeship, additionalWhereFilter);
+            apprenticeship.ApprenticeDetails.LearningIdKey = await learningDbSqlHelper.GetLearnerId(apprenticeship.ApprenticeDetails.ULN);
             listOfApprenticeship.Add(apprenticeship);
             context.Set(listOfApprenticeship, ScenarioKeys.ListOfApprenticeship);
         }

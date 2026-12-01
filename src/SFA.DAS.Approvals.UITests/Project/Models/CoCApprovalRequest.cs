@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.Json.Serialization;
 
 namespace SFA.DAS.Approvals.UITests.Project.Models
 {
@@ -33,4 +34,6 @@ namespace SFA.DAS.Approvals.UITests.Project.Models
         public string effectiveFrom { get; set; }
 
     }
+
+    
 }

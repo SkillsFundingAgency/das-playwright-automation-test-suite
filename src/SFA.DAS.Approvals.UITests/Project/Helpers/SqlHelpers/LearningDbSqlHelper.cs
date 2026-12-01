@@ -30,5 +30,13 @@
             var result = await GetData(query);
             return result.FirstOrDefault() ?? string.Empty;
         }
+
+        internal async Task<string> GetLearnerId(string ULN)
+        {
+            string query = $"SELECT TOP (1) [Key] FROM [dbo].[Learner] WHERE ULN = '{ULN}'";
+            var result = await GetData(query);
+            return result.FirstOrDefault() ?? string.Empty;
+        }
+
     }
 }
