@@ -27,5 +27,5 @@ Scenario: AP_CoC_01_Rules Engine For Single Change on LIVE record
 		| StartDate				| 2026-10-15 | 2026-08-15 |          201 | EmployerApprovalRequested                                                           |
 		| StartDate				| 2026-10-15 | 2026-10-15 |          400 | New and Old values cannot be the same                                               |		
 		| StartDate				| 2026-10-15 | 2028-10-01 |          201 | The start date must be no later than one year after the end of the current teaching |
-		| StartDate				| 2026-10-15 | 2025-10-15 |          201 | The earliest start date you can use is 08 2026				                                                       |
+		| StartDate				| 2026-10-15 | 2025-10-15 |          201 | The earliest start date you can use is 08 2026		                               |
 		
