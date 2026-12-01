@@ -81,8 +81,8 @@ namespace SFA.DAS.Approvals.UITests.Project.Steps
                 var expectedResponseCode = Enum.GetName(typeof(RequestResponse), int.Parse(row["responseCode"]));
                 var expectedResponseBody = row["responseBody"];
 
-                //Assert.AreEqual(expectedResponseCode, actualResponse.StatusCode.ToString(), $"Expected response code: {expectedResponseCode}, but got: {actualResponse.StatusCode}");
-                //Assert.IsTrue(actualResponse.Content.Contains(expectedResponseBody), $"Expected response body: {expectedResponseBody}, but got: {actualResponse.Content}");
+                Assert.AreEqual(expectedResponseCode, actualResponse.StatusCode.ToString(), $"Expected response code: {expectedResponseCode}, but got: {actualResponse.StatusCode}");
+                Assert.IsTrue(actualResponse.Content.Contains(expectedResponseBody), $"Expected response body: {expectedResponseBody}, but got: {actualResponse.Content}");
 
                 objectContext.SetConsoleAndDebugInformation($"successfully verified row #{counter} for response code: {row["responseCode"]} and message: {row["responseBody"]}");
 

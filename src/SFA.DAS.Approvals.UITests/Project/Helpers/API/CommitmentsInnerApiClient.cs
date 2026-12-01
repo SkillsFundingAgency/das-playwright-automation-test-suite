@@ -26,8 +26,6 @@ namespace SFA.DAS.Approvals.UITests.Project.Helpers.API
         {
             var (tokenType, accessToken) = await GetAADAuthToken();
             return await Execute(Method.Put, $"/approvals/{learningKey}", payload, null);
-            //var response = await Execute(Method.Put, $"/approvals/{learningKey}", payload, null);
-            //return System.Text.Json.JsonSerializer.Deserialize<CoCApprovalResponse>(json);
         }
 
 
