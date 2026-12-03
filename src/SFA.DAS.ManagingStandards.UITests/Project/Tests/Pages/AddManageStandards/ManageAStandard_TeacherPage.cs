@@ -77,12 +77,7 @@ public class ManageAStandard_TeacherPage(ScenarioContext context, string standar
         return await VerifyPageAsync(() => new ApprenticeshipUnit_SavedPage(context));
     }
 
-    public async Task<RegulatedStandardPage> AccessApprovedByRegulationOrNot()
-    {
-        await page.GetByRole(AriaRole.Link, new() { Name = "Change   the regulated" }).ClickAsync();
 
-        return await VerifyPageAsync(() => new RegulatedStandardPage(context));
-    }
     public async Task<ManageTheStandardsYouDeliverPage> Return_StandardsManagement()
     {
         await page.GetByRole(AriaRole.Link, new() { Name = "Back to manage your standards" }).ClickAsync();

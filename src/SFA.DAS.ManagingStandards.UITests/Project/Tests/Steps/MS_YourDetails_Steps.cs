@@ -15,8 +15,6 @@ public class MS_YourDetails_Steps
     private readonly TrainingProviderOverviewPage _trainingProviderOverviewPage;
     private readonly ManageAStandard_TeacherPage _manageAStandard_TeacherPage;
     private readonly YourContactInformationForThisStandardPage _yourContactInformationForThisStandardPage;
-    private readonly RegulatedStandardPage _regulatedStandardPage;
-    private readonly YouMustBeApprovePage _youMustBeApprovePage;
     private readonly WhereWillThisStandardBeDeliveredPage _whereWillThisStandardBeDeliveredPage;
     private readonly TrainingLocation_ConfirmVenuePage _trainingLocation_ConfirmVenuePage;
     private readonly VenueAndDeliveryPage _venueAndDeliveryPage;
@@ -33,8 +31,6 @@ public class MS_YourDetails_Steps
         _trainingProviderOverviewPage = new TrainingProviderOverviewPage(_context);
         _manageAStandard_TeacherPage = new ManageAStandard_TeacherPage(_context);
         _yourContactInformationForThisStandardPage = new YourContactInformationForThisStandardPage(_context);
-        _regulatedStandardPage = new RegulatedStandardPage(_context);
-        _youMustBeApprovePage = new YouMustBeApprovePage(_context);
         _whereWillThisStandardBeDeliveredPage = new WhereWillThisStandardBeDeliveredPage(_context);
         _trainingLocation_ConfirmVenuePage = new TrainingLocation_ConfirmVenuePage(_context);
         _venueAndDeliveryPage = new VenueAndDeliveryPage(_context);
@@ -84,33 +80,6 @@ public class MS_YourDetails_Steps
         await _yourContactInformationForThisStandardPage.UpdateContactInformation();
     }
 
-    [When(@"^the provider is able to approve regulated standard$")]
-    public async Task WhenTheProviderIsAbleToApproveRegulatedStandard()
-    {
-        await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
-
-        await _yourStandardsAndTrainingVenuesPage.AccessStandards_Apprenticeships();
-
-        await _manageTheStandardsYouDeliverPage.AccessTeacher();
-
-        await _manageAStandard_TeacherPage.AccessApprovedByRegulationOrNot();
-
-        await _regulatedStandardPage.ApproveStandard_FromStandardsPage();
-
-    }
-
-    [Then(@"^the provider is able to disapprove regulated standard$")]
-    public async Task ThenTheProviderIsAbleToDisapproveRegulatedStandard()
-    {
-        await _manageAStandard_TeacherPage.AccessApprovedByRegulationOrNot();
-
-        await _regulatedStandardPage.DisApproveStandard();
-
-        await _youMustBeApprovePage.ContinueToTeacher_ManageStandardPage();
-
-        await _manageAStandard_TeacherPage.Return_StandardsManagement();
-
-    }
 
     [When(@"^the provider is able to change the standard delivered in one of the training locations$")]
     public async Task WhenTheProviderIsAbleToChangeTheStandardDeliveredInOneOfTheTrainingLocations()

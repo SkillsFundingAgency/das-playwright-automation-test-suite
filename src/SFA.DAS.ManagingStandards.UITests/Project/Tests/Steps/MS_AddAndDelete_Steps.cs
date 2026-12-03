@@ -52,6 +52,7 @@ public class MS_AddAndDelete_Steps
         _anyWhereInEngland_ApprenticeshipUnitPage = new AnyWhereInEngland_ApprenticeshipUnitPage(context);
         _areYouSureDeleteAppUnitPage = new AreYouSureDeleteAppUnitPage(context);
         _areYouSureDeleteStandardPage = new AreYouSureDeleteStandardPage(context);
+        _manageAnAppUnitPage = new ManageAnAppUnitPage(context, StandardName);
     }
 
     [When(@"^the provider is able to add the standard delivered in one of the training locations$")]
