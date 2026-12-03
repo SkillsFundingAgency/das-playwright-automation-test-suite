@@ -5,6 +5,7 @@ Feature: TR_01_TransfersApprovalJourney
 @liveapprentice
 @addtransferslevyfunds
 @addsecondlevyfunds
+@transfersrerun
 Scenario: TR_01 Transfers - Creating a Cohort and Approve by all 3 parties
 	Given We have two Employer accounts
 	And First is a Sender connected to Second as a Receiver

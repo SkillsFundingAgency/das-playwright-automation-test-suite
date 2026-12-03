@@ -4,6 +4,7 @@ Feature: TR_04_01_TransfersConnectionJourney
 @transfers
 @addtransferslevyfunds
 @addsecondlevyfunds
+@transfersrerun
 Scenario: TR_04_01 Transfers - Sucessfully create Transfer Connection between Employer Accounts
 	Given We have two Employer accounts
 	When First account creates a transfer connection request to Second account
