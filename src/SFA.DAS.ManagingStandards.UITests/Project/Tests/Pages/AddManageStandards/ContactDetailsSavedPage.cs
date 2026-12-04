@@ -1,10 +1,8 @@
-﻿using SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
-namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages;
-public partial class VenueAndDelivery_ApprenticeshipUnitPage
-{
-    public class ContactDetailsSavedPage(ScenarioContext context) : ManagingStandardsBasePage(context)
+namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
+
+    public class ContactDetailsSavedPage(ScenarioContext context) : VenueAndDelivery_ApprenticeshipUnitPage(context)
     {
         public override async Task VerifyPage()
         {
@@ -34,5 +32,3 @@ public partial class VenueAndDelivery_ApprenticeshipUnitPage
             }
         }
     }
-
-}

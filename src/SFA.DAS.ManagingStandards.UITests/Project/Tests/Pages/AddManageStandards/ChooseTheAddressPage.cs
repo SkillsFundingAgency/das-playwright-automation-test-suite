@@ -1,6 +1,4 @@
-﻿using SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
-
-namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages;
+﻿namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 public partial class VenueAndDelivery_ApprenticeshipUnitPage
 {
     public class ChooseTheAddressPage(ScenarioContext context) : ManagingStandardsBasePage(context)
