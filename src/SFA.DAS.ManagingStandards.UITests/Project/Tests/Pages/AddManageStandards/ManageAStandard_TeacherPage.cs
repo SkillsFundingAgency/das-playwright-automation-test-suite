@@ -16,7 +16,7 @@ public class ManageAnAppUnitPage(ScenarioContext context, string appUnitName) : 
 
     public async Task<ManageYourAppUnitPage> GoToManageYourAppUnitPage()
     {
-        await page.GetByRole(AriaRole.Link, new() { Name = "Back to managing your" }).ClickAsync();
+        await page.GetByRole(AriaRole.Link, new() { Name = "Manage your apprenticeship units" }).ClickAsync();
 
         return await VerifyPageAsync(() => new ManageYourAppUnitPage(context));
     }
