@@ -9,7 +9,7 @@ public class ManageAStandardPage(ScenarioContext context, string standardName) :
 
     public async Task<AreYouSureDeleteStandardPage> ClickDeleteAStandard()
     {
-        await page.GetByRole(AriaRole.Link, new() { Name = "Delete standard" }).ClickAsync();
+        await page.GetByRole(AriaRole.Link, new() { Name = "Delete apprenticeship" }).ClickAsync();
 
         return await VerifyPageAsync(() => new AreYouSureDeleteStandardPage(context));
     }

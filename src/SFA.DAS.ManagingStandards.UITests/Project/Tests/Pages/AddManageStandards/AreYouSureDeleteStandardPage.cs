@@ -1,7 +1,7 @@
 ﻿namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 
 
-public class AreyouSureDeleteAppUnitPage(ScenarioContext context) : ManagingStandardsBasePage(context)
+public class AreYouSureDeleteAppUnitPage(ScenarioContext context) : ManagingStandardsBasePage(context)
 {
     public override async Task VerifyPage()
     {
