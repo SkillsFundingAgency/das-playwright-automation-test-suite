@@ -9,7 +9,7 @@ public class ManageYourAppUnitPage(ScenarioContext context) : ManagingStandardsB
 
     public async Task VerifyAppUnitIsDeleted()
     {
-        await Assertions.Expect(page.GetByLabel("Apprenticeship unit deleted").GetByRole(AriaRole.Paragraph)).ToContainTextAsync("Your record has been updated");
+        await Assertions.Expect(page.Locator(".govuk-notification-banner__content").GetByRole(AriaRole.Paragraph)).ToContainTextAsync("has been deleted");
     }
     public async Task<SelectAStandardPage> AccessAddApprenticeshipUnit()
     {
