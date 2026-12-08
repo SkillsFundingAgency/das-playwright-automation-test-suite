@@ -48,5 +48,8 @@ public class MS_Moderation_Steps
 
         await _moderation_ProviderDetailsPage.ChangeProviderDetail();
         
+        await _moderation_UpdateProviderPage.VerifyUpdateDescriptionText();
+        
     }
+
 }
