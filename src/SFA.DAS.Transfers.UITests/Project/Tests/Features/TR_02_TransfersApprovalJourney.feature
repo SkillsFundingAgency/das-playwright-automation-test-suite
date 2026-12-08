@@ -5,7 +5,7 @@ Feature: TR_02_TransfersApprovalJourney
 @liveapprentice
 @addtransferslevyfunds
 @addsecondlevyfunds
-@transfersrerun
+@nservicebus
 Scenario: TR_02 Transfers - Creating Cohort and approve by all 3 parties and second approval by provider
 	Given We have two Employer accounts
 	And First is a Sender connected to Second as a Receiver
