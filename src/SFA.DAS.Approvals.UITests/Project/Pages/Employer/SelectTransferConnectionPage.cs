@@ -3,7 +3,7 @@ namespace SFA.DAS.Approvals.UITests.Project.Pages.Employer;
 internal class SelectTransferConnectionPage(ScenarioContext context) : ApprovalsBasePage(context)
 {
     public override async Task VerifyPage() =>
-        await Assertions.Expect(page.GetByRole(AriaRole.Heading).Last).ToContainTextAsync("Which connection would you like to select?");
+        await Assertions.Expect( page.GetByRole(AriaRole.Heading, new() { Name = "Which connection would you like to select?" })).ToBeVisibleAsync();
 
     internal async Task<ChooseYourMainTrainingProviderPage> SelectSender(string sender)
     {
