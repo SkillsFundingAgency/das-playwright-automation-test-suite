@@ -7,7 +7,7 @@ internal class SelectTransferConnectionPage(ScenarioContext context) : Approvals
 
     internal async Task<ChooseYourMainTrainingProviderPage> SelectSender(string sender)
     {
-        await page.GetByRole(AriaRole.Radio, new() { Name = sender, Exact = true }).CheckAsync();
+        await page.GetByRole(AriaRole.Radio, new() { Name = sender}).CheckAsync();
         await page.Locator("#submit-transfer-connection").ClickAsync();
         return await VerifyPageAsync(() => new ChooseYourMainTrainingProviderPage(context));
     }
