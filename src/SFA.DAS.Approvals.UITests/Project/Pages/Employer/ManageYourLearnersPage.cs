@@ -47,7 +47,7 @@ namespace SFA.DAS.Approvals.UITests.Project.Pages.Employer
                 await SearchApprentice(uln);
             var row = page.GetByRole(AriaRole.Row).Filter(new() { Has = apprenticeLink(name) });
             await Assertions.Expect(row).ToHaveCountAsync(1);
-            await Assertions.Expect(row.Locator("td[data-label='Status'] strong")).ToHaveTextAsync("Live");
+            await Assertions.Expect(row.Locator("td[data-label='Learner status'] strong")).ToHaveTextAsync("Live");
         }
 
         internal async Task<LearnerDetailsPage> OpenFirstItemFromTheList(string apprenticeName)
