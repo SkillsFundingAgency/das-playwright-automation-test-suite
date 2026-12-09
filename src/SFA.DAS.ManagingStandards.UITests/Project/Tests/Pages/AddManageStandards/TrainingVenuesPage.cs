@@ -1,6 +1,4 @@
-﻿using static SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.VenueAndDelivery_ApprenticeshipUnitPage;
-
-namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
+﻿namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 
 public class TrainingVenuesPage(ScenarioContext context) : ManagingStandardsBasePage(context)
 {
@@ -43,11 +41,11 @@ public class TrainingVenuesPage(ScenarioContext context) : ManagingStandardsBase
         return await VerifyPageAsync(() => new ManageAStandard_TeacherPage(context));
     }
 
-    public async Task<AddAstandardPage> Save_NewTrainingVenue_Continue(string standardname)
+    public async Task<AddAStandardPage> Save_NewTrainingVenue_Continue(string standardname)
     {
         await page.GetByRole(AriaRole.Button, new() { Name = "Continue" }).ClickAsync();
 
-        return await VerifyPageAsync(() => new AddAstandardPage(context, standardname));
+        return await VerifyPageAsync(() => new AddAStandardPage(context, standardname));
     }
 
     public async Task<VenueAndDeliveryPage> AccessSeeANewTrainingVenue_AddStandard()

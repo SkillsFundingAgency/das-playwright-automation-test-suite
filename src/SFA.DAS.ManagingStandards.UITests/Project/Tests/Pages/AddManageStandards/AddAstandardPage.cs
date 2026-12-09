@@ -1,8 +1,6 @@
-﻿using static SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.VenueAndDelivery_ApprenticeshipUnitPage;
+﻿namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 
-namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
-
-public class AddAstandardPage(ScenarioContext context, string standardName) : ManagingStandardsBasePage(context)
+public class AddAStandardPage(ScenarioContext context, string standardName) : ManagingStandardsBasePage(context)
 {
     public override async Task VerifyPage()
     {
