@@ -90,9 +90,12 @@ namespace SFA.DAS.Approvals.UITests.Project.Helpers.SqlHelpers
                     FROM [dbo].[Commitment] c
                     INNER JOIN [dbo].[Apprenticeship] a
                     ON c.id = a.CommitmentId
-                    Where ProviderId = {ukprn}
+                    INNER JOIN [dbo].[Standard] std
+                    ON a.TrainingCode = CONVERT(NVARCHAR(MAX), std.LarsCode)
+                    Where c.ProviderId = {ukprn}
                     AND c.AccountLegalEntityId = {accountLegalEntityId}
                     AND a.TrainingCode NOT LIKE '%-%'
+                    AND std.EffectiveTo is NULL
                     {additionalWhereFilter}
                     Order by c.CreatedOn DESC";
 
