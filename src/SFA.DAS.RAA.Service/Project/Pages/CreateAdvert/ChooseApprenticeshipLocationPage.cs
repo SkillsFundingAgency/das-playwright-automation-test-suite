@@ -201,11 +201,13 @@ public class ChooseApprenticeshipLocationPage(ScenarioContext context) : RaaBase
 
         await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Select an address");
 
-        var locations = await page.Locator("#SelectedLocation option").AllTextContentsAsync();
+        var addressDropdown = page.Locator("#selected-location");
+
+        var locations = await addressDropdown.Locator("option").AllTextContentsAsync();
 
         var location = RandomDataGenerator.GetRandom(locations.Where(x => !x.ContainsCompareCaseInsensitive("Select your address")).ToList());
 
-        await page.Locator("#SelectedLocation").SelectOptionAsync(new[] { location });
+        await addressDropdown.SelectOptionAsync(new[] { location });
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Save and continue" }).ClickAsync();
 
