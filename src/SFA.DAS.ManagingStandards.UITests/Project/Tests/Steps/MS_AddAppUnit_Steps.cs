@@ -1,139 +1,165 @@
-using SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages;
 using SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
-using static SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.VenueAndDelivery_ApprenticeshipUnitPage;
 
 namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Steps;
 
 [Binding]
-public class MS_AddAppUnit_Steps(ScenarioContext context)
+public class MS_AddAppUnit_Steps
 {
     string standardName = string.Empty;
+    private readonly ScenarioContext _context;
+    private readonly ManagingStandardsProviderHomePage _managingStandardsProviderHomePage;
+    private readonly ManageYourAppUnitPage _manageYourAppUnitPage;
+    private readonly ManageAnAppUnitPage _manageAnAppUnitPage;
+    private readonly YourStandardsAndTrainingVenuesPage _yourStandardsAndTrainingVenuesPage;
+    private readonly AddAStandardPage _addAStandardPage;
+    private readonly SelectAStandardPage _selectAStandardPage;
+    private readonly UseYourSavedContactDetailsPage _useYourSavedContactDetailsPage;
+    private readonly YourContactInformationForThisAppUnit _yourContactInformationForThisAppUnitPage;
+    private readonly WhereWillThisAppUnitBeDeliveredPage _whereWillThisAppUnitBeDeliveredPage;
+    private readonly VenueAndDelivery_ApprenticeshipUnitPage _venueAndDelivery_ApprenticeshipUnitPage;
+    private readonly AnyWhereInEngland_ApprenticeshipUnitPage _anyWhereInEngland_ApprenticeshipUnitPage;
+    private readonly ApprenticeshipUnit_SavedPage _apprenticeshipUnit_SavedPage;
+    private readonly AreYouSureDeleteAppUnitPage _areYouSureDeleteAppUnitPage;
+    private readonly WhereCanYouDeliverTrainingPage _whereCanYouDeliverTrainingPage;
+    private readonly AddYourDeliveryForecastPage _addYourDeliveryForecastPage;
+    private readonly EnterYourDeliveryForecastPage _enterYourDeliveryForecastPage;
+
+    public MS_AddAppUnit_Steps(ScenarioContext context)
+    {
+        _context = context;
+        _managingStandardsProviderHomePage = new ManagingStandardsProviderHomePage(context);
+        _manageYourAppUnitPage = new ManageYourAppUnitPage(context);
+        _manageAnAppUnitPage = new ManageAnAppUnitPage(context, standardName);
+        _yourStandardsAndTrainingVenuesPage = new YourStandardsAndTrainingVenuesPage(context);
+        _addAStandardPage = new AddAStandardPage(context, standardName);
+        _selectAStandardPage = new SelectAStandardPage(context);
+        _useYourSavedContactDetailsPage = new UseYourSavedContactDetailsPage(context);
+        _yourContactInformationForThisAppUnitPage = new YourContactInformationForThisAppUnit(context);
+        _whereWillThisAppUnitBeDeliveredPage = new WhereWillThisAppUnitBeDeliveredPage(context);
+        _whereCanYouDeliverTrainingPage = new WhereCanYouDeliverTrainingPage(context);
+        _venueAndDelivery_ApprenticeshipUnitPage = new VenueAndDelivery_ApprenticeshipUnitPage(context);
+        _anyWhereInEngland_ApprenticeshipUnitPage = new AnyWhereInEngland_ApprenticeshipUnitPage(context);
+        _apprenticeshipUnit_SavedPage = new ApprenticeshipUnit_SavedPage(context);
+        _areYouSureDeleteAppUnitPage = new AreYouSureDeleteAppUnitPage(context);
+        _addYourDeliveryForecastPage = new AddYourDeliveryForecastPage(context);
+        _enterYourDeliveryForecastPage = new EnterYourDeliveryForecastPage(context, standardName);
+    }
 
     [Then(@"^the provider is able to delete the new application unit$")]
     public async Task ThenTheProviderIsAbleToDeleteNewApplicationUnit()
     {
-        var page = new ManageAnAppUnitPage(context, standardName);
 
-        var page1 = await page.ClickDeleteAnApprenticeshipUnit();
+        await _manageAnAppUnitPage.ClickDeleteAnApprenticeshipUnit();
 
-        var page2 = await page1.DeleteAppUnit();
+        await _areYouSureDeleteAppUnitPage.DeleteAppUnit();
 
-        await page2.VerifyAppUnitIsDeleted();
+        await _manageYourAppUnitPage.VerifyAppUnitIsDeleted();
     }
 
     [Then(@"^the provider is able to view the new application unit$")]
     public async Task ThenTheProviderIsAbleToViewNewApplicationUnit()
     {
-        var page = new ManageAnAppUnitPage(context, standardName);
+        await _manageAnAppUnitPage.GoToManageYourAppUnitPage();
 
-        var page1 = await page.GoToManageYourAppUnitPage();
-
-        var page2 = await page1.ManageAnAppUnitPage(standardName);
+        await _manageYourAppUnitPage.ManageAnAppUnitPage(standardName);
     }
 
     [Then(@"^the provider is able to edit the new application unit via confirmation page$")]
     public async Task ThenTheProviderIsAbleToEditNewApplicationUnit()
     {
-        var page = new ApprenticeshipUnit_SavedPage(context);
+        await _apprenticeshipUnit_SavedPage.GoToTrainingAndVenues();
 
-        var page1 = await page.GoToTrainingAndVenues();
+        await _manageYourAppUnitPage.ManageAnAppUnitPage(standardName);
 
-        var page2 = await page1.ManageAnAppUnitPage(standardName);
+        await _manageAnAppUnitPage.EditContactDetails();
 
-        var page3 = await page2.EditContactDetails();
+        await _yourContactInformationForThisAppUnitPage.Edit_ContactInformation_ApprenticeshipUnit(standardName);
 
-        var page4 = await page3.Edit_ContactInformation_ApprenticeshipUnit(standardName);
+        await _manageAnAppUnitPage.VerifyUpdatedWedsite();     
 
-        await page4.VerifyUpdatedWedsite();     
+        await _manageAnAppUnitPage.EditNationalProviderDetails();
 
-        var page5 = await page4.EditNationalProviderDetails();
+        await _anyWhereInEngland_ApprenticeshipUnitPage.EditDeliverAnyWhereInEnglandToYes(standardName);
 
-        var page6 = await page5.EditDeliverAnyWhereInEnglandToYes(standardName);
+        await _manageAnAppUnitPage.EditNationalProviderDetails();
 
-        var page7 = await page6.EditNationalProviderDetails();
+        await _anyWhereInEngland_ApprenticeshipUnitPage.NoDeliverAnyWhereInEngland();
 
-        var page8 = await page7.NoDeliverAnyWhereInEngland();
+        await _whereCanYouDeliverTrainingPage.SelectRegionsAndConfirm(["North Yorkshire"], standardName);
 
-        var page9 = await page8.SelectRegionsAndConfirm(["North Yorkshire"], standardName);
-
-        await page9.VerifyUpdatedRegion("North Yorkshire");
+        await _manageAnAppUnitPage.VerifyUpdatedRegion("North Yorkshire");
     }
 
     [Then(@"^the provider is able to add a new application unit with different contact$")]
     public async Task ThenTheProviderIsAbleToAddANewApplicationUnitWithDifferentContact()
     {
-        standardName = context.Get<ManagingStandardsDataHelpers>().Apprenticeshipunit_Electricvehicle;
+        standardName = _context.Get<ManagingStandardsDataHelpers>().Apprenticeshipunit_Electricvehicle;
 
-        var page = new ManagingStandardsProviderHomePage(context);
-
-        var page1 = await page.NavigateToYourStandardsAndTrainingVenuesPage();
+        await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
         
-        var page2 = await page1.AccessStandards_ApprenticeshipsUnits();
+        await _yourStandardsAndTrainingVenuesPage.AccessStandards_ApprenticeshipsUnits();
 
-        var page3 = await page2.AccessAddApprenticeshipUnit();
+        await _manageYourAppUnitPage.AccessAddApprenticeshipUnit();
 
-        var page4 = await page3.SelectAStandardAndContinue(standardName);
+        await _selectAStandardPage.SelectAStandardAndContinue(standardName);
 
-        var page5 = await page4.YesStandardIsCorrectAndContinue_ApprenticeshipUnit();
+        await _addAStandardPage.YesStandardIsCorrectAndContinue_ApprenticeshipUnit();
 
-        var page6 = await page5.NoDontUseExistingContactDetails_ApprenticeshipUnit();
+        await _useYourSavedContactDetailsPage.NoDontUseExistingContactDetails_ApprenticeshipUnit();
 
-        var page7 = await page6.AddAll_ContactInformation_ApprenticeshipUnit();
+        await _yourContactInformationForThisAppUnitPage.AddAll_ContactInformation_ApprenticeshipUnit();
 
-        var page8 = await page7.ConfirmAllLocations_AddApprenticeshipUnit();
+        await _whereWillThisAppUnitBeDeliveredPage.ConfirmAllLocations_AddApprenticeshipUnit();
 
-        var page9 = await page8.ChooseTheVenueDeliveryAndContinueToDeliver_ApprenticeshipUnit();
+        await _venueAndDelivery_ApprenticeshipUnitPage.ChooseTheVenueDeliveryAndContinueToDeliver_ApprenticeshipUnit();
 
-        var page10 = await page9.YesDeliverAnyWhereInEngland_AddApprenticeshipUnit(standardName);
+        await _anyWhereInEngland_ApprenticeshipUnitPage.YesDeliverAnyWhereInEngland_AddApprenticeshipUnit(standardName);
 
-        await page10.Save_NewApprenticeshipUnit_Continue();
+        await _addAStandardPage.Save_NewApprenticeshipUnit_Continue();
     }
 
     [Then(@"^the provider can add delivery forecast$")]
     public async Task ThenTheProviderCanAddADeliveryForecast()
     {
-       var page = new ApprenticeshipUnit_SavedPage(context);
 
-       var page1 = await page.GoToProviderHomePage();
+       await _apprenticeshipUnit_SavedPage.GoToProviderHomePage();
 
-       var page2 = await page1.NavigateToYourStandardsAndTrainingVenuesPage();
+       await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
 
-       var page3 = await page2.AccessDeliveryForecast();
+       await _yourStandardsAndTrainingVenuesPage.AccessDeliveryForecast();
 
-       var page4 = await page3.SelectAppUnit(standardName);
+       await _addYourDeliveryForecastPage.SelectAppUnit(standardName);
 
-       await page4.EnterAppUnitForecast();
+       await _enterYourDeliveryForecastPage.EnterAppUnitForecast();
     }
 
 
     [Then(@"^the provider is able to add a new application unit with regions$")]
     public async Task ThenTheProviderIsAbleToAddANewApplicationUnit()
     {
-        standardName = context.Get<ManagingStandardsDataHelpers>().Apprenticeshipunit_Electricvehicle;
+        standardName = _context.Get<ManagingStandardsDataHelpers>().Apprenticeshipunit_Electricvehicle;
 
-        var page = new ManagingStandardsProviderHomePage(context);
-
-        var page1 = await page.NavigateToYourStandardsAndTrainingVenuesPage();
+        await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
         
-        var page2 = await page1.AccessStandards_ApprenticeshipsUnits();
+        await _yourStandardsAndTrainingVenuesPage.AccessStandards_ApprenticeshipsUnits();
 
-        var page3 = await page2.AccessAddApprenticeshipUnit();
+        await _manageYourAppUnitPage.AccessAddApprenticeshipUnit();
 
-        var page4 = await page3.SelectAStandardAndContinue(standardName);
+        await _selectAStandardPage.SelectAStandardAndContinue(standardName);
 
-        var page5 = await page4.YesStandardIsCorrectAndContinue_ApprenticeshipUnit();
+        await _addAStandardPage.YesStandardIsCorrectAndContinue_ApprenticeshipUnit();
 
-        var page6 = await page5.YesUseExistingContactDetails_ApprenticeshipUnit();
+        await _useYourSavedContactDetailsPage.YesUseExistingContactDetails_ApprenticeshipUnit();
 
-        var page7 = await page6.Add_ContactInformation_ApprenticeshipUnit();
+        await _yourContactInformationForThisAppUnitPage.Add_ContactInformation_ApprenticeshipUnit();
 
-        var page8 = await page7.ConfirmAtEmployersLocations_AddApprenticeshipUnit();
+        await _whereWillThisAppUnitBeDeliveredPage.ConfirmAtEmployersLocations_AddApprenticeshipUnit();
 
-        var page9 = await page8.NoDeliverAnyWhereInEngland();
+        await _anyWhereInEngland_ApprenticeshipUnitPage.NoDeliverAnyWhereInEngland();
 
-        var page10 = await page9.SelectRegionsAndContinue(["Derby", "Derbyshire", "Lincolnshire"], standardName);
+        await _whereCanYouDeliverTrainingPage.SelectRegionsAndContinue(["Derby", "Derbyshire", "Lincolnshire"], standardName);
 
-        await page10.Save_NewApprenticeshipUnit_Continue();
+        await _addAStandardPage.Save_NewApprenticeshipUnit_Continue();
     }
    
 }

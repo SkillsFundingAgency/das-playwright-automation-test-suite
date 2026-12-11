@@ -6,103 +6,123 @@ using SFA.DAS.ManagingStandards.UITests.Project.Tests.Pages.AddManageStandards;
 namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Steps;
 
 [Binding]
-public class MS_ContactDetails_Steps(ScenarioContext context)
+public class MS_ContactDetails_Steps
 {
     private readonly ManagingStandardsDataHelpers managingStandardsDataHelpers = new();
+    private readonly ScenarioContext _context;
+    private readonly ManageTheStandardsYouDeliverPage _manageTheStandardsYouDeliverPage;
+    private readonly ManagingStandardsProviderHomePage _managingStandardsProviderHomePage;
+    private readonly YourStandardsAndTrainingVenuesPage _yourStandardsAndTrainingVenuesPage;
+    private readonly ContactDetailsPage _contactDetailsPage;
+    private readonly SaveContactDetailsPage _saveContactDetailsPage;
+    private readonly UpdateStandardsWithNewContactDetailsPage _updateStandardsWithNewContactDetailsPage;
+    private readonly CheckDetailsPage _checkDetailsPage;
+    private readonly ContactDetailsSavedPage _contactDetailsSavedPage;
+    private readonly UpdateContactDetailsStandardPage _updateContactDetailsStandardPage;
+    private readonly ManageAStandard_TeacherPage _manageAStandard_TeacherPage;
+
+    public MS_ContactDetails_Steps(ScenarioContext context)
+    {
+        _context = context;
+        _managingStandardsProviderHomePage = new ManagingStandardsProviderHomePage(context);
+        _yourStandardsAndTrainingVenuesPage = new YourStandardsAndTrainingVenuesPage(context);
+        _contactDetailsPage = new ContactDetailsPage(context);
+        _saveContactDetailsPage = new SaveContactDetailsPage(context);
+        _updateStandardsWithNewContactDetailsPage = new UpdateStandardsWithNewContactDetailsPage(context);
+        _checkDetailsPage = new CheckDetailsPage(context);
+        _contactDetailsSavedPage = new ContactDetailsSavedPage(context);
+        _manageAStandard_TeacherPage = new ManageAStandard_TeacherPage(context);
+        _updateContactDetailsStandardPage = new UpdateContactDetailsStandardPage(context);
+        _manageTheStandardsYouDeliverPage = new ManageTheStandardsYouDeliverPage(context);
+    }
+
 
     [Then("^the provider is able to update contact details$")]
     public async Task ThenTheProviderIsAbleToUpdateContactDetails()
     {
-        var page = new ManagingStandardsProviderHomePage(context);
 
-        var page1 = await page.NavigateToYourStandardsAndTrainingVenuesPage();
+        await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
 
-        var page2 = await page1.AccessContactDetails();
+        await _yourStandardsAndTrainingVenuesPage.AccessContactDetails();
 
-        var page3 = await page2.ChangeContactDetails();
+        await _contactDetailsPage.ChangeContactDetails();
 
-        var page4 = await page3.ChangeEmailAndPhonenumberContactDetails();
+        await _saveContactDetailsPage.ChangeEmailAndPhonenumberContactDetails();
 
-        var page5 = await page4.NoDontUpdateExistingStandards();
+        await _updateStandardsWithNewContactDetailsPage.NoDontUpdateExistingStandards();
 
-        var page6 = await page5.ConfirmUpdateContactDetailsAndContinue();
+        await _checkDetailsPage.ConfirmUpdateContactDetailsAndContinue();
 
-        await page6.VerifyUpdatedContactDetails(managingStandardsDataHelpers.UpdatedEmailAddress,managingStandardsDataHelpers.ContactNumber);
+        await _contactDetailsSavedPage.VerifyUpdatedContactDetails(managingStandardsDataHelpers.UpdatedEmailAddress,managingStandardsDataHelpers.ContactNumber);
 
-        await page6.ReturnToManagingStandardsDashboard();
+        await _contactDetailsSavedPage.ReturnToManagingStandardsDashboard();
     }
 
     [Then("^the provider is able to update phone number only$")]
     public async Task ThenTheProviderIsAbleToUpdatePhoneNumberOnly()
     {
-        var page = new YourStandardsAndTrainingVenuesPage(context);
 
-        var page1 = await page.AccessContactDetails();
+        await _yourStandardsAndTrainingVenuesPage.AccessContactDetails();
 
-        var page2 = await page1.ChangeContactDetails();
+        await _contactDetailsPage.ChangeContactDetails();
 
-        var page3 = await page2.ChangePhonenumberOnly();
+        await _saveContactDetailsPage.ChangePhonenumberOnly();
 
-        var page4 = await page3.NoDontUpdateExistingStandards();
+        await _updateStandardsWithNewContactDetailsPage.NoDontUpdateExistingStandards();
 
-        var page5 = await page4.ConfirmUpdateContactDetailsAndContinue();
+        await _checkDetailsPage.ConfirmUpdateContactDetailsAndContinue();
 
-        await page5.VerifyUpdatedContactDetails(managingStandardsDataHelpers.UpdatedContactNumber);
+        await _contactDetailsSavedPage.VerifyUpdatedContactDetails(managingStandardsDataHelpers.UpdatedContactNumber);
 
-        await page5.ReturnToManagingStandardsDashboard();
+        await _contactDetailsSavedPage.ReturnToManagingStandardsDashboard();
 
     }
 
     [Then("^the provider is able to update email only$")]
     public async Task ThenTheProviderIsAbleToUpdateEmailOnly()
     {
-        var page = new YourStandardsAndTrainingVenuesPage(context);
+        await _yourStandardsAndTrainingVenuesPage.AccessContactDetails();
 
-        var page1 = await page.AccessContactDetails();
+        await _contactDetailsPage.ChangeContactDetails();
 
-        var page2 = await page1.ChangeContactDetails();
+        await _saveContactDetailsPage.ChangeEmailOnly();
 
-        var page3 = await page2.ChangeEmailOnly();
+        await _updateStandardsWithNewContactDetailsPage.NoDontUpdateExistingStandards();
 
-        var page4 = await page3.NoDontUpdateExistingStandards();
+        await _checkDetailsPage.ConfirmUpdateContactDetailsAndContinue();
 
-        var page5 = await page4.ConfirmUpdateContactDetailsAndContinue();
+        await _contactDetailsSavedPage.VerifyUpdatedContactDetails( managingStandardsDataHelpers.NewlyUpdatedEmailAddress);
 
-        await page5.VerifyUpdatedContactDetails( managingStandardsDataHelpers.NewlyUpdatedEmailAddress);
-
-        await page5.ReturnToManagingStandardsDashboard();
+        await _contactDetailsSavedPage.ReturnToManagingStandardsDashboard();
 
     }
 
     [Then("^the provider is able to update contact details to all the standards$")]
     public async Task ThenTheProviderIsAbleToUpdateContactDetailsToAllTheStandards()
     {
-        var page = new YourStandardsAndTrainingVenuesPage(context);
+        await _yourStandardsAndTrainingVenuesPage.AccessContactDetails();
 
-        var page1 = await page.AccessContactDetails();
+        await _contactDetailsPage.ChangeContactDetails();
 
-        var page2 = await page1.ChangeContactDetails();
+        await _saveContactDetailsPage.ChangeEmailAndPhonenumberContactDetails_Latest();
 
-        var page3 = await page2.ChangeEmailAndPhonenumberContactDetails_Latest();
+        await _updateStandardsWithNewContactDetailsPage.YesUpdateExistingStandards();
 
-        var page4 = await page3.YesUpdateExistingStandards();
+        await _updateContactDetailsStandardPage.YesUpdateAllStandardsContactDetails();
 
-        var page5 = await page4.YesUpdateAllStandardsContactDetails();
+        await _checkDetailsPage.ConfirmUpdateContactDetailsAndContinue();
 
-        var page6 = await page5.ConfirmUpdateContactDetailsAndContinue();
+        await _contactDetailsSavedPage.VerifyUpdatedContactDetails(managingStandardsDataHelpers.EmailAddress, managingStandardsDataHelpers.NewlyUpdatedContactNumber);
 
-        await page6.VerifyUpdatedContactDetails(managingStandardsDataHelpers.EmailAddress, managingStandardsDataHelpers.NewlyUpdatedContactNumber);
-
-        await page6.ReturnToManagingStandardsDashboard();
+        await _contactDetailsSavedPage.ReturnToManagingStandardsDashboard();
     }
 
     [Then("^the updated contact details are visible in the standard information section$")]
     public async Task ThenTheUpdatedContactDetailsAreVisibleInTheStandardInformationSection()
     {
 
-        var page = new YourStandardsAndTrainingVenuesPage(context);
-        var page1 = await page.AccessStandards_Apprenticeships();
-        var page2 = await page1.AccessTeacher();
-        await page2.VerifyUpdatedContactDetailsVisibleInStandard(managingStandardsDataHelpers.EmailAddress, managingStandardsDataHelpers.NewlyUpdatedContactNumber);
+        await _yourStandardsAndTrainingVenuesPage.AccessStandards_Apprenticeships();
+        await _manageTheStandardsYouDeliverPage.AccessTeacher();
+        await _manageAStandard_TeacherPage.VerifyUpdatedContactDetailsVisibleInStandard(managingStandardsDataHelpers.EmailAddress, managingStandardsDataHelpers.NewlyUpdatedContactNumber);
     }
 }

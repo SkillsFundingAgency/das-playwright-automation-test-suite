@@ -10,7 +10,8 @@ public class ManageTheStandardsYouDeliverPage(ScenarioContext context) : Managin
     }
 
     public async Task<ManageAStandard_TeacherPage> AccessTeacher()
-    {
+    {   
+        await page.Locator(".govuk-accordion__section-button").ClickAsync();
         await page.GetByRole(AriaRole.Link, new() { Name = "Teacher - Postgraduate (level 6)"}).ClickAsync();
 
         return await VerifyPageAsync(() => new ManageAStandard_TeacherPage(context));
@@ -30,24 +31,6 @@ public class ManageTheStandardsYouDeliverPage(ScenarioContext context) : Managin
 
         return await VerifyPageAsync(() => new ManageTheStandardsYouDeliverPage(context));
     }
-
-    public async Task<ManageTheStandardsYouDeliverPage> VerifyOrangeMoreDetailsNeededTagForStandardAsync(string standardName, bool shouldExist = true)
-    {
-        var child = page.Locator(".govuk-link", new PageLocatorOptions { HasTextString = standardName });
-        var listItem = child.Locator("../..");
-        var locator = listItem.Locator(".govuk-warning-text__text");
-        
-        var count = await locator.CountAsync();
-
-        if (shouldExist && count == 0)
-            throw new Exception($"Expected to find an orange 'More details needed' tag for the standard '{standardName}', but it was not found.");
-
-        if (!shouldExist && count > 0)
-            throw new Exception($"Found an orange 'More details needed' tag for the standard '{standardName}', but it should NOT be present.");
-
-        return await VerifyPageAsync(() => new ManageTheStandardsYouDeliverPage(context));
-    }
-
 
     public async Task<SelectAStandardPage> AccessAddStandard()
     {

@@ -3,34 +3,51 @@
 namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Steps;
 
 [Binding]
-public class MS_TrainingVenue_Steps(ScenarioContext context)
+public class MS_TrainingVenue_Steps
 {
+    private readonly ScenarioContext _context;
+    private readonly ManagingStandardsProviderHomePage _managingStandardsProviderHomePage;
+    private readonly YourStandardsAndTrainingVenuesPage _yourStandardsAndTrainingVenuesPage;
+    private readonly TrainingVenuesPage _trainingVenuesPage;
+    private readonly SelectAddressPage _selectAddressPage;
+    private readonly AddVenueDetailsPage _addVenueDetailsPage;
+    private readonly VenueAddedPage _venueAddedPage;
+    private readonly VenueDetailsPage _venueDetailsPage;
+    public MS_TrainingVenue_Steps(ScenarioContext context)
+    {
+        _context = context;
+        _managingStandardsProviderHomePage = new ManagingStandardsProviderHomePage(context);
+        _yourStandardsAndTrainingVenuesPage = new YourStandardsAndTrainingVenuesPage(context);
+        _trainingVenuesPage = new TrainingVenuesPage(context);
+        _selectAddressPage = new SelectAddressPage(context);
+        _addVenueDetailsPage = new AddVenueDetailsPage(context);
+        _venueAddedPage = new VenueAddedPage(context);
+        _venueDetailsPage = new VenueDetailsPage(context);
+    }
+    
     [Then(@"^the provider is able to add a new training venue$")]
     public async Task ThenTheProviderIsAbleToAddANewTrainingVenue()
     {
-        var page = new ManagingStandardsProviderHomePage(context);
+        await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
 
-        var page1 = await page.NavigateToYourStandardsAndTrainingVenuesPage();
+        await _yourStandardsAndTrainingVenuesPage.AccessTrainingLocations();
 
-        var page2 = await page1.AccessTrainingLocations();
+        await _trainingVenuesPage.AccessAddANewTrainingVenue();
 
-        var page3 = await page2.AccessAddANewTrainingVenue();
+        await _selectAddressPage.EnterPostcodeAndContinue();
 
-        var page4 = await page3.EnterPostcodeAndContinue();
-
-        var page5 = await page4.AddVenueDetailsAndSubmit();
+        await _addVenueDetailsPage.AddVenueDetailsAndSubmit();
 
     }
 
     [Then(@"^the provider is able to update the new training venue$")]
     public async Task ThenTheProviderIsAbleToUpdateTheNewTrainingVenue()
     {
-        var page = new TrainingVenuesPage(context);
+        await _trainingVenuesPage.AccessNewTrainingVenue_Added();
 
-        var page1 = await page.AccessNewTrainingVenue_Added();
+        await _venueAddedPage.Click_ChangeVenueName();
 
-        var page2 = await page1.Click_ChangeVenueName();
-
-        await page2.UpdateVenueDetailsAndSubmit();
+        await _venueDetailsPage.UpdateVenueDetailsAndSubmit();
     }
+    
 }

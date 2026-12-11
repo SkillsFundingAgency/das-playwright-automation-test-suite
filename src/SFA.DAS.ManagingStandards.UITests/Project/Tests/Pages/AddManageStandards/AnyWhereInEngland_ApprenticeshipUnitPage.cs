@@ -27,13 +27,13 @@ public class AnyWhereInEngland_ApprenticeshipUnitPage(ScenarioContext context) :
         return await VerifyPageAsync(() => new ManageAnAppUnitPage(context, standardName));
     }
 
-    public async Task<AddAstandardPage> YesDeliverAnyWhereInEngland_AddApprenticeshipUnit(string standardname)
+    public async Task<AddAStandardPage> YesDeliverAnyWhereInEngland_AddApprenticeshipUnit(string standardname)
     {
         await page.Locator("#Yes").CheckAsync();
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Continue" }).ClickAsync();
 
-        return await VerifyPageAsync(() => new AddAstandardPage(context, standardname));
+        return await VerifyPageAsync(() => new AddAStandardPage(context, standardname));
     }
 
     public async Task<WhereCanYouDeliverTrainingPage> NoDeliverAnyWhereInEngland()
