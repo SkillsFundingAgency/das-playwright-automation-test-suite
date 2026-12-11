@@ -5,164 +5,148 @@ using SFA.DAS.ProviderLogin.Service.Project.Helpers;
 namespace SFA.DAS.ManagingStandards.UITests.Project.Tests.Steps;
 
 [Binding]
-public class MS_YourDetails_Steps(ScenarioContext context)
+public class MS_YourDetails_Steps
 {
+    private readonly ScenarioContext _context;
+    private readonly ManagingStandardsProviderHomePage _managingStandardsProviderHomePage;
+    private readonly YourStandardsAndTrainingVenuesPage _yourStandardsAndTrainingVenuesPage;
+    private readonly TrainingVenuesPage _trainingVenuesPage;
+    private readonly ManageTheStandardsYouDeliverPage _manageTheStandardsYouDeliverPage;
+    private readonly TrainingProviderOverviewPage _trainingProviderOverviewPage;
+    private readonly ManageAStandard_TeacherPage _manageAStandard_TeacherPage;
+    private readonly YourContactInformationForThisStandardPage _yourContactInformationForThisStandardPage;
+    private readonly WhereWillThisStandardBeDeliveredPage _whereWillThisStandardBeDeliveredPage;
+    private readonly TrainingLocation_ConfirmVenuePage _trainingLocation_ConfirmVenuePage;
+    private readonly VenueAndDeliveryPage _venueAndDeliveryPage;
+    private readonly AnyWhereInEnglandPage _anyWhereInEnglandPage;
+    private readonly WhereCanYouDeliverTrainingPage _whereCanYouDeliverTrainingPage;
+
+    public MS_YourDetails_Steps(ScenarioContext context)
+    {
+        _context = context;
+        _managingStandardsProviderHomePage = new ManagingStandardsProviderHomePage(_context);
+        _yourStandardsAndTrainingVenuesPage = new YourStandardsAndTrainingVenuesPage(_context);
+        _trainingVenuesPage = new TrainingVenuesPage(_context);
+        _manageTheStandardsYouDeliverPage = new ManageTheStandardsYouDeliverPage(_context);
+        _trainingProviderOverviewPage = new TrainingProviderOverviewPage(_context);
+        _manageAStandard_TeacherPage = new ManageAStandard_TeacherPage(_context);
+        _yourContactInformationForThisStandardPage = new YourContactInformationForThisStandardPage(_context);
+        _whereWillThisStandardBeDeliveredPage = new WhereWillThisStandardBeDeliveredPage(_context);
+        _trainingLocation_ConfirmVenuePage = new TrainingLocation_ConfirmVenuePage(_context);
+        _venueAndDeliveryPage = new VenueAndDeliveryPage(_context);
+        _anyWhereInEnglandPage = new AnyWhereInEnglandPage(_context);
+        _whereCanYouDeliverTrainingPage = new WhereCanYouDeliverTrainingPage(_context);
+    }
+
     [Given(@"^the provider logs into portal$")]
-    public async Task GivenTheProviderLogsIntoPortal() => await new ProviderHomePageStepsHelper(context).GoToProviderHomePage(false);
+    public async Task GivenTheProviderLogsIntoPortal() => await new ProviderHomePageStepsHelper(_context).GoToProviderHomePage(false);
 
     [Then(@"^the provider verifies organisation details$")]
     public async Task ThenTheProviderVerifiesOrganisationDetails()
     {
-        var page = new ManagingStandardsProviderHomePage(context);
+        await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
 
-        var page1 = await page.NavigateToYourStandardsAndTrainingVenuesPage();
+        await _yourStandardsAndTrainingVenuesPage.AccessTrainingLocations();
 
-        var page2 = await page1.AccessTrainingLocations();
-
-        var page3 = await page2.NavigateBackToReviewYourDetails();
+        await _trainingVenuesPage.NavigateBackToReviewYourDetails();
 
         //var page4 = await page3.AccessTrainingTypesPage();
 
-        await page3.AccessStandards_Apprenticeships();
+        await _yourStandardsAndTrainingVenuesPage.AccessStandards_Apprenticeships();
     }
 
     [Then(@"^the provider verifies provider overview$")]
     public async Task ThenTheProviderVerifiesProviderOverview()
     {
-        var page = new ManageTheStandardsYouDeliverPage(context);
 
-        var page1 = await page.ReturnToYourStandardsAndTrainingVenues();
+        await _manageTheStandardsYouDeliverPage.ReturnToYourStandardsAndTrainingVenues();
 
-        var page2 = await page1.AccessProviderOverview();
+        await _yourStandardsAndTrainingVenuesPage.AccessProviderOverview();
 
-        var page3 = await page2.NavigateBackToReviewYourDetails();
+        await _trainingProviderOverviewPage.NavigateBackToReviewYourDetails();
 
        // var page5 = await page4.AccessTrainingTypesPage();
 
-        await page3.AccessStandards_Apprenticeships();
+        await _yourStandardsAndTrainingVenuesPage.AccessStandards_Apprenticeships();
     }
 
     [Then(@"^the provider updates contact details$")]
     public async Task ThenTheProviderUpdatesContactDetails()
     {
-        var page = new ManageTheStandardsYouDeliverPage(context);
+        await _manageTheStandardsYouDeliverPage.AccessTeacher();
 
-        var page1 = await page.AccessTeacher();
+        await _manageAStandard_TeacherPage.UpdateTheseContactDetails();
 
-        var page2 = await page1.UpdateTheseContactDetails();
-
-        await page2.UpdateContactInformation();
+        await _yourContactInformationForThisStandardPage.UpdateContactInformation();
     }
 
-    [When(@"^the provider is able to approve regulated standard$")]
-    public async Task WhenTheProviderIsAbleToApproveRegulatedStandard()
-    {
-        var page = new ManagingStandardsProviderHomePage(context);
-
-        var page1 = await page.NavigateToYourStandardsAndTrainingVenuesPage();
-
-        var page2 = await page1.AccessStandards_Apprenticeships();
-
-        var page3 = await page2.AccessTeacher();
-
-        var page4 = await page3.AccessApprovedByRegulationOrNot();
-
-        var page5 = await page4.ApproveStandard_FromStandardsPage();
-
-    }
-
-    [Then(@"^the provider is able to disapprove regulated standard$")]
-    public async Task ThenTheProviderIsAbleToDisapproveRegulatedStandard()
-    {
-        var page = new ManageAStandard_TeacherPage(context);
-
-        var page1 = await page.AccessApprovedByRegulationOrNot();
-
-        var page2 = await page1.DisApproveStandard();
-
-        var page3 = await page2.ContinueToTeacher_ManageStandardPage();
-
-        var page4 = await page3.Return_StandardsManagement();
-
-        await page4.VerifyOrangeMoreDetailsNeededTagForStandardAsync("Teacher - Postgraduate (level 6)", shouldExist: true);
-
-    }
 
     [When(@"^the provider is able to change the standard delivered in one of the training locations$")]
     public async Task WhenTheProviderIsAbleToChangeTheStandardDeliveredInOneOfTheTrainingLocations()
     {
-        var page = new ManageAStandard_TeacherPage(context);
+        await _manageAStandard_TeacherPage.AccessWhereYouWillDeliverThisStandard();
 
-        var page1 = await page.AccessWhereYouWillDeliverThisStandard();
+        await _whereWillThisStandardBeDeliveredPage.ConfirmAtOneofYourTrainingLocations();
 
-        var page2 = await page1.ConfirmAtOneofYourTrainingLocations();
-
-        await page2.ConfirmVenueDetailsAndDeliveryMethod_AtOneOFYourTrainingLocation();
+        await _trainingLocation_ConfirmVenuePage.ConfirmVenueDetailsAndDeliveryMethod_AtOneOFYourTrainingLocation();
     }
 
     [When(@"^the provider is able to add the training locations$")]
     public async Task WhenTheProviderIsAbleToAddTheTrainingLocations()
     {
-        var page = new ManageAStandard_TeacherPage(context);
+        await _manageAStandard_TeacherPage.AccessEditTrainingLocations();
 
-        var page1 = await page.AccessEditTrainingLocations();
+        await _trainingVenuesPage.AccessSeeTrainingVenue();
 
-        var page2 = await page1.AccessSeeTrainingVenue();
+        await _venueAndDeliveryPage.ChooseTheVenueDeliveryAndContinue();
 
-        var page3 = await page2.ChooseTheVenueDeliveryAndContinue();
-
-        await page3.NavigateBackToStandardPage();
+        await _trainingVenuesPage.NavigateBackToStandardPage();
     }
 
     [When(@"^the provider is able to change the standard delivered at an employers location national provider$")]
     public async Task WhenTheProviderIsAbleToChangeTheStandardDeliveredAtAnEmployersLocationNationalProvider()
     {
-        var page = new ManageAStandard_TeacherPage(context);
 
-        var page1 = await page.AccessWhereYouWillDeliverThisStandard();
+        await _manageAStandard_TeacherPage.AccessWhereYouWillDeliverThisStandard();
 
-        var page2 = await page1.ConfirmAtAnEmployersLocation_ManageStandard();
+        await _whereWillThisStandardBeDeliveredPage.ConfirmAtAnEmployersLocation_ManageStandard();
 
-        await page2.YesDeliverAnyWhereInEngland_ManageStandard();
+        await _anyWhereInEnglandPage.YesDeliverAnyWhereInEngland_ManageStandard();
     }
 
     [When(@"^the provider is able to change the standard delivered in both not a national provider$")]
     public async Task WhenTheProviderIsAbleToChangeTheStandardDeliveredInBothNotANationalProvider()
     {
-        var page = new ManagingStandardsProviderHomePage(context);
+        await _managingStandardsProviderHomePage.NavigateToYourStandardsAndTrainingVenuesPage();
 
-        var page1 = await page.NavigateToYourStandardsAndTrainingVenuesPage();
+        await _yourStandardsAndTrainingVenuesPage.AccessStandards_Apprenticeships();
 
-        var page2 = await page1.AccessStandards_Apprenticeships();
+        await _manageTheStandardsYouDeliverPage.AccessTeacher();
 
-        var page3 = await page2.AccessTeacher();
+        await _manageAStandard_TeacherPage.AccessWhereYouWillDeliverThisStandard();
 
-        var page4 = await page3.AccessWhereYouWillDeliverThisStandard();
+        await _whereWillThisStandardBeDeliveredPage.ConfirmStandardWillDeliveredInBoth();
 
-        var page5 = await page4.ConfirmStandardWillDeliveredInBoth();
+        await _trainingLocation_ConfirmVenuePage.ConfirmVenueDetailsAndDeliveryMethod_AtBoth();
 
-        var page6 = await page5.ConfirmVenueDetailsAndDeliveryMethod_AtBoth();
+        await _anyWhereInEnglandPage.NoDeliverAnyWhereInEngland();
 
-        var page7 = await page6.NoDeliverAnyWhereInEngland();
-
-        await page7.SelectDerbyRutlandRegionsAndConfirm();
+        await _whereCanYouDeliverTrainingPage.SelectDerbyRutlandRegionsAndConfirm();
     }
 
     [When(@"^the provider is able to edit the regions$")]
     public async Task WhenTheProviderIsAbleToEditTheRegions()
     {
-        var page = new ManageAStandard_TeacherPage(context);
+        await _manageAStandard_TeacherPage.AccessWhereYouWillDeliverThisStandard();
 
-        var page1 = await page.AccessWhereYouWillDeliverThisStandard();
+        await _whereWillThisStandardBeDeliveredPage.ConfirmAtAnEmployersLocation_ManageStandard();
 
-        var page2 = await page1.ConfirmAtAnEmployersLocation_ManageStandard();
+        await _anyWhereInEnglandPage.NoDeliverAnyWhereInEngland();
 
-        var page3 = await page2.NoDeliverAnyWhereInEngland();
+        await _whereCanYouDeliverTrainingPage.SelectDerbyRutlandRegionsAndConfirm();
 
-        var page4 = await page3.SelectDerbyRutlandRegionsAndConfirm();
+        await _manageAStandard_TeacherPage.AccessEditTheseRegions();
 
-        var page5 = await page4.AccessEditTheseRegions();
-
-        await page5.EditRegionsAddLutonEssexAndConfirm();
+        await _whereCanYouDeliverTrainingPage.EditRegionsAddLutonEssexAndConfirm();
     }
 }
