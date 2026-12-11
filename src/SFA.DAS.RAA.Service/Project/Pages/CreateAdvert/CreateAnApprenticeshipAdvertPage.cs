@@ -16,7 +16,7 @@ public partial class CreateAnApprenticeshipAdvertOrVacancyPage(ScenarioContext c
 
     public async Task ReturnToApplications()
     {
-        string linkText = isRaaEmployer ? "Return to your applications" : "Return to dashboard";
+        string linkText = "Return to dashboard";
         await page.GetByRole(AriaRole.Link, new() { Name = linkText }).ClickAsync();
     }
 
