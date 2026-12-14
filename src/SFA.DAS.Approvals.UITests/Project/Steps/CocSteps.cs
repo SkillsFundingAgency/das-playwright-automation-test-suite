@@ -35,6 +35,9 @@ namespace SFA.DAS.Approvals.UITests.Project.Steps
         {            
             var apprenticeship = context.Get<List<Apprenticeship>>(ScenarioKeys.ListOfApprenticeship).FirstOrDefault();
             var learningKey = apprenticeship.ApprenticeDetails.LearningIdKey;
+            var currentTrainingPrice = apprenticeship.TrainingDetails.TrainingPrice;
+            var currentAssessmentPrice = apprenticeship.TrainingDetails.EpaoPrice;
+            var today = DateTime.Now.ToString("yyyy-MM-dd");
             int counter = 0;
 
             var request = new CoCApprovalRequest
@@ -50,32 +53,26 @@ namespace SFA.DAS.Approvals.UITests.Project.Steps
 
             foreach (var row in table.Rows)
             {
-                request.changes = new List<CoCApprovalFieldRequest>
-                    {
-                        new CoCApprovalFieldRequest
-                        {
-                            changeType = row["changeType"],
-                            data = new CoCData
-                            {
-                                old = row["old"],
-                                @new = row["new"]                                
-                            }
-                        }
-                    
-                    };
+                var changeType = row["changeType"];
+                request.changes = new List<CoCApprovalFieldRequest> { };
 
-                if (row["changeType"]=="StartDate") //price episode(s) always accompny startDate change request
+                switch (changeType)
                 {
-                    request.newPrices = new List<PriceRecord>
-                    {
-                        new PriceRecord 
-                        {
-                            trainingPrice = apprenticeship.TrainingDetails.TrainingPrice,
-                            assessmentPrice = apprenticeship.TrainingDetails.EpaoPrice,
-                            effectiveFrom = row["new"],
-                        }
-                    };
+                    case "TrainingPrice":
+                        request.newPrices = new List<PriceRecord> {new PriceRecord{trainingPrice = int.Parse(row["new"]), assessmentPrice = currentAssessmentPrice, effectiveFrom = today}};
+                        break;
+                    case "AssessmentPrice":
+                        request.newPrices = new List<PriceRecord> { new PriceRecord { trainingPrice = currentTrainingPrice, assessmentPrice = int.Parse(row["new"]), effectiveFrom = today } };
+                        break;
+                    case "StartDate":   //price episode(s) always accompny startDate change request
+                        request.changes.Add(new CoCApprovalFieldRequest{changeType = changeType, data = new CoCData{old = row["old"], @new = row["new"] }});
+                        request.newPrices = new List<PriceRecord> { new PriceRecord { trainingPrice = currentTrainingPrice, assessmentPrice = currentAssessmentPrice, effectiveFrom = row["new"] } };
+                        break;
+                    default:
+                        request.changes.Add(new CoCApprovalFieldRequest { changeType = changeType, data = new CoCData { old = row["old"], @new = row["new"] } });
+                        break;
                 }
+
 
                 var actualResponse = await commitmentsInnerApiClient.PutCoCApprovalRequest(request, learningKey);
                 var expectedResponseCode = Enum.GetName(typeof(RequestResponse), int.Parse(row["responseCode"]));
