@@ -8,7 +8,7 @@ public class ChangeYourUserDetailsPage(ScenarioContext context) : EmployerPortal
     {
         await page.GetByRole(AriaRole.Textbox, new() { Name = "First name" }).FillAsync(employerPortalDataHelper.FirstName);
 
-        await page.GetByRole(AriaRole.Textbox, new() { Name = "Last name" }).FillAsync(" " + employerPortalDataHelper.LastName);
+        await page.GetByRole(AriaRole.Textbox, new() { Name = "Last name" }).FillAsync(employerPortalDataHelper.LastName);
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Continue" }).ClickAsync();
 
