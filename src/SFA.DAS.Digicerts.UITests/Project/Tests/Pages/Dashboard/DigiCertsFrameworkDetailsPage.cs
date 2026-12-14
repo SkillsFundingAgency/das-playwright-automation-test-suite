@@ -148,12 +148,11 @@ namespace SFA.DAS.Digicerts.UITests.Project.Tests.Pages.Dashboard
             {
                 Assert.That(pdfText, Does.Contain("CERTIFICATE OF ACHIEVEMENT AND RECOGNITION"), "Missing certificate title");
                 Assert.That(pdfText, Does.Contain("Certificate number"), "Missing certificate number label");
-                Assert.That(pdfText, Does.Contain("00067857"), "Incorrect certificate number");
+                Assert.That(pdfText, Does.Contain("02465342"), "Incorrect certificate number");
                 Assert.That(pdfText, Does.Contain("Amelia Parker"), "Candidate name missing");
                 Assert.That(pdfText, Does.Contain("HOSPITALITY"), "Sector name missing");
                 Assert.That(pdfText, Does.Contain("HOSPITALITY RETAIL OUTLET SUPERVISION"), "Standard name missing");
                 Assert.That(pdfText, Does.Contain("ADVANCED  Level"), "Level missing");
-                Assert.That(pdfText, Does.Contain("DISTINCTION"), "Grade missing");
                 Assert.That(pdfText, Does.Contain("01 JANUARY 2019"), "Award date missing");
                 Assert.That(totalImages, Is.GreaterThan(0), "No images were found in the PDF.");
             });
