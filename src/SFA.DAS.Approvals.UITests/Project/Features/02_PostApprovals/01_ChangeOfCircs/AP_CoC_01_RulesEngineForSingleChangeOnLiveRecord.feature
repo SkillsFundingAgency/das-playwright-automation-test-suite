@@ -18,6 +18,9 @@ Data Requirements:
 @postapprovals
 Scenario: AP_CoC_01_Rules Engine For Single Change on LIVE record
 	Given a Live apprenticeship record exists for learner with Firstname: "DoNotUse_TestData" and LastName: "CoCApprentice1"
+	Given the apprenticeship record has following initial values:
+		| FirstName         | LastName       | TrainingCode | Cost | TrainingPrice | EndPointAssessmentPrice | StartDate | ActualStartDate | EndDate    | DateOfBirth | EMail                             |
+		| DoNotUse_TestData | CoCApprentice1 |          274 | 5500 |          5000 |                     500 | 2026-10-01| 2026-10-15      | 2029-10-01 | 2000-01-01  | 6152854759@l38cxwya.mailosaur.net |
 	When a CoC request is made with below payload
 	Then the response is as per table below		
 		| changeType			| old				| new					| responseCode | responseBody																			|
@@ -30,5 +33,7 @@ Scenario: AP_CoC_01_Rules Engine For Single Change on LIVE record
 		| StartDate				| 2026-10-15		| 2026-10-15			|          400 | New and Old values cannot be the same													|		
 		| StartDate				| 2026-10-15		| 2028-10-01			|          201 | The start date must be no later than one year after the end of the current teaching	|
 		| StartDate				| 2026-10-15		| 2025-10-15			|          201 | The earliest start date you can use is 08 2026											|
+
+	#Implement Price change scenarios
 
 		

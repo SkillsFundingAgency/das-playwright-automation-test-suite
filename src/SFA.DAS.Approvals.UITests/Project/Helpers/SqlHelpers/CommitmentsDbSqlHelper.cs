@@ -8,6 +8,8 @@ namespace SFA.DAS.Approvals.UITests.Project.Helpers.SqlHelpers
     {
         private readonly DbConfig _dbConfig = dbConfig;
 
+        internal async Task ExecuteSqlQuery(string query) => await ExecuteSqlCommand(query);
+
         internal async Task UpdateCohortLastUpdatedDate(string cohortRef, DateTime lastUpdatedDate)
         {
             string query = $"UPDATE Commitment SET LastUpdatedOn = '{lastUpdatedDate.ToString("yyyy-MM-dd")}' WHERE Reference = '{cohortRef}'";

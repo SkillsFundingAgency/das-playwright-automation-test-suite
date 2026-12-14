@@ -215,6 +215,18 @@ namespace SFA.DAS.Approvals.UITests.Project.Steps
             await commitmentsDbSqlHelper.UpdateApprenticeshipStopDateAndWithdrawnCode(apprenticeshipId, DateTime.UtcNow);
         }
 
+        [Given(@"the apprenticeship record has following initial values:")]
+        public async Task GivenTheApprenticeshipRecordHasFollowingInitialValues(DataTable dataTable)
+        {
+            var apprenticeship = context.Get<List<Apprenticeship>>(ScenarioKeys.ListOfApprenticeship).FirstOrDefault();
+
+            var updateQuery = $@"UPDATE Apprenticeship 
+                                SET {string.Join(", ", dataTable.Header.Select(header => $"{header}=\'{dataTable.Rows[0][header]}\'"))} 
+                                WHERE Id = {apprenticeship.ApprenticeDetails.ApprenticeshipId}";
+
+            await commitmentsDbSqlHelper.ExecuteSqlQuery(updateQuery);
+        }
+
         [Then(@"Commitments db is updated with the correct reason code and stop date")]
         [Then(@"Commitments db is updated with the new stop date and reason code")]
         public async Task ThenCommitmentsDbIsUpdatedWithTheCorrectReasonCodeAndStopDate()
