@@ -15,7 +15,7 @@ internal class CoursesDataHelper
         new() { LarsCode = "530", Title = "Fire safety inspector", MaxFunding = 11000, EffectiveFrom = new(2019, 11, 20), Level = 4, Version = "1.1" },
         new() { LarsCode = "567", Title = "Florist", MaxFunding = 18000, EffectiveFrom = new(2020, 06, 10), Level = 2, Version = "1.0" },
         new() { LarsCode = "204", Title = "Accountancy or taxation professional", MaxFunding = 21000, EffectiveFrom = new(2017, 11, 07), Level = 7, Version = "1.0" },
-        new() { LarsCode = "586", Title = "Senior journalist", MaxFunding = 14000, EffectiveFrom = new(2020, 08, 07), Level = 7, Version = "1.0" },
+        new() { LarsCode = "791", Title = "Barrister", MaxFunding = 27000, EffectiveFrom = new(2024, 02, 19), Level = 7, Version = "2.0" },
         new() { LarsCode = "580", Title = "Health and care intelligence specialist", MaxFunding = 17000, EffectiveFrom = new(2020, 07, 10), Level = 7, Version = "1.0" },
 
         // Foundation Courses
