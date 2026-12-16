@@ -6,6 +6,14 @@ public class ChangeYourUserDetailsPage(ScenarioContext context) : EmployerPortal
 
     public async Task<ConfirmYourUserDetailsPage> EnterName()
     {
+        // The service rejects the form if the name is unchanged, so pick a name different from the current one
+        var currentFullName = employerPortalDataHelper.FullName;
+        RandomPersonNameHelper newName;
+        do { newName = new RandomPersonNameHelper(); } while ($"{newName.FirstName} {newName.LastName}" == currentFullName);
+
+        employerPortalDataHelper.FirstName = newName.FirstName;
+        employerPortalDataHelper.LastName = newName.LastName;
+
         await page.GetByRole(AriaRole.Textbox, new() { Name = "First name" }).FillAsync(employerPortalDataHelper.FirstName);
 
         await page.GetByRole(AriaRole.Textbox, new() { Name = "Last name" }).FillAsync(employerPortalDataHelper.LastName);
