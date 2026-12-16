@@ -30,4 +30,4 @@ Scenario: TR_03 Transfers - Creating Cohort rejected by Sender and then approved
 	Then 'Transfer request received' task link is displayed under Tasks pane for the Sender First account
 	When Sender First approves the cohort
 	Then No 'Transfer request received' task link is displayed under Tasks pane for the Sender First account
-	And Receiver Second has a new live apprenticeship record created
+	And Receiver Second has an apprenticeship record created

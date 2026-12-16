@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 
 namespace SFA.DAS.Approvals.UITests.Project.Pages.Employer
 {
-    internal class EmployerApproveLearnerDetailsPage(ScenarioContext context) : ApprovalsBasePage(context)
+    internal class EmployerApproveLearnerDetailsPage(ScenarioContext context, bool withTransferSender = false) : ApprovalsBasePage(context)
     {
         #region locators
         private ILocator organisation => page.Locator("dt:has-text('Organisation') + dd");
@@ -24,8 +24,14 @@ namespace SFA.DAS.Approvals.UITests.Project.Pages.Employer
 
         public override async Task VerifyPage()
         {
-            var headerText = await page.Locator("h1").TextContentAsync();
-            Assert.IsTrue(Regex.IsMatch(headerText ?? "", "Check and approve learner details|Check and approve 2 learners' details"));
+            if (withTransferSender)
+            {
+                await Assertions.Expect(page.Locator("h1")).ToHaveTextAsync("View learner details");
+            }
+            else
+            {
+                await Assertions.Expect(page.Locator("h1")).ToHaveTextAsync(new Regex("Check and approve learner details|Check and approve 2 learners' details"));
+            }   
         }
 
         internal async Task VerifyCohort(Apprenticeship apprenticeship)

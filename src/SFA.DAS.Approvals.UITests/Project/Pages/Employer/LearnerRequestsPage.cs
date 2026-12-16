@@ -25,7 +25,7 @@
         {
             await page.Locator(withTransferSender ? "#WithTransferSender" : "#Review").ClickAsync();
             await page.Locator($"tr[data-cohort='{cohortReference}']").GetByRole(AriaRole.Link, new() { Name = "Details" }).ClickAsync();
-            return await VerifyPageAsync(() => new EmployerApproveLearnerDetailsPage(context));
+            return await VerifyPageAsync(() => new EmployerApproveLearnerDetailsPage(context, withTransferSender));
         }
     }
 }

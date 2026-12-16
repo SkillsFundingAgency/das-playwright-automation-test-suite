@@ -109,7 +109,7 @@ public class TransferCohortStepsHelper(ScenarioContext context)
         await new CommonStepsHelper(context).SetCohortDetails(cohortReference, "Ready for review", "Under review with Provider");
     }
 
-    public async Task VerifyLiveApprentices()
+    public async Task VerifyApprentice()
     {
         UseEmployerPage();
         await employerPage.GetByLabel("Service information")
@@ -118,7 +118,7 @@ public class TransferCohortStepsHelper(ScenarioContext context)
         await learners.VerifyPage();
         var manage = await learners.GoToManageYourLearners();
         foreach (var apprentice in apprentices)
-            await manage.VerifyLiveApprentice(apprentice.ApprenticeDetails.ULN, apprentice.ApprenticeDetails.FullName);
+            await manage.VerifyApprentice(apprentice.ApprenticeDetails.ULN, apprentice.ApprenticeDetails.FullName);
     }
 
     private async Task<EmployerApproveLearnerDetailsPage> OpenEmployerCohort(bool withTransferSender)

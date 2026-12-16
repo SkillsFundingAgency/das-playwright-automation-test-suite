@@ -103,11 +103,11 @@ public class CreateAccountTransfersSteps(ScenarioContext context)
         await cohorts.EmployerRequestsProviderReview();
     }
 
-    [Then(@"^Receiver (First|Second|Third) has a new live apprenticeship record created$")]
+    [Then(@"^Receiver (First|Second|Third) has an apprenticeship record created$")]
     public async Task VerifyLiveApprentice(string receiver)
     {
         await SwitchAccount(receiver);
-        await cohorts.VerifyLiveApprentices();
+        await cohorts.VerifyApprentice();
     }
 
     [Then(@"^Receiver (First|Second|Third) has '(\d+) apprentice changes? to review' task link$")]

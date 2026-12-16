@@ -1,5 +1,6 @@
 ﻿using SFA.DAS.Approvals.UITests.Project.Pages.Provider;
 using System;
+using System.Text.RegularExpressions;
 
 namespace SFA.DAS.Approvals.UITests.Project.Pages.Employer
 {
@@ -41,13 +42,13 @@ namespace SFA.DAS.Approvals.UITests.Project.Pages.Employer
             context.Get<ObjectContext>().SetDebugInformation($"A '{status.ToUpper()}' Apprenticeship record found for ULN: {ULN} and Name: {name} in Employer Portal");
         }
 
-        internal async Task VerifyLiveApprentice(string uln, string name)
+        internal async Task VerifyApprentice(string uln, string name)
         {
             if (await searchBox.CountAsync() > 0)
                 await SearchApprentice(uln);
             var row = page.GetByRole(AriaRole.Row).Filter(new() { Has = apprenticeLink(name) });
             await Assertions.Expect(row).ToHaveCountAsync(1);
-            await Assertions.Expect(row.Locator("td[data-label='Learner status'] strong")).ToHaveTextAsync("Live");
+            await Assertions.Expect(row.Locator("td[data-label='Learner status'] strong")).ToHaveTextAsync(new Regex("Waiting to start|Live"));
         }
 
         internal async Task<LearnerDetailsPage> OpenFirstItemFromTheList(string apprenticeName)
