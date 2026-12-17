@@ -39,6 +39,7 @@ public class MS_YourDetails_Steps
     }
 
     [Given(@"^the provider logs into portal$")]
+    [When(@"^the provider logs into portal$")]
     public async Task GivenTheProviderLogsIntoPortal() => await new ProviderHomePageStepsHelper(_context).GoToProviderHomePage(false);
 
     [Then(@"^the provider verifies organisation details$")]

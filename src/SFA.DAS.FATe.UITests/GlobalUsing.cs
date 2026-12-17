@@ -4,6 +4,7 @@ global using SFA.DAS.FATe.UITests.Helpers;
 global using SFA.DAS.ConfigurationBuilder;
 global using SFA.DAS.Framework;
 global using SFA.DAS.FrameworkHelpers;
+global using SFA.DAS.AparAdmin.UITests;
 global using System;
 global using System.Collections.Generic;
 global using System.Threading.Tasks;

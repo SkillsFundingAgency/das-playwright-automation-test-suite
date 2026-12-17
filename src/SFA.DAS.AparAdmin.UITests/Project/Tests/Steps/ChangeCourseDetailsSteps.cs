@@ -111,6 +111,7 @@ public class ChangeCourseDetailsSteps
         await _academicProfessionalPage.AddTrainingProvider();
     }
 
+    [Given(@"the user submits the UKPRN ""(.*)"" to add")]
     [When(@"the user submits the UKPRN ""(.*)"" to add")]
     [Then(@"the user submits the UKPRN ""(.*)"" to add")]
 
@@ -119,6 +120,7 @@ public class ChangeCourseDetailsSteps
         await ConfirmAddAProviderPage(UKPRN);
     }
 
+    [Given(@"the user is asked to confirm that they want to allow this provider to offer this course and they click confirm")]
     [Then(@"the user is asked to confirm that they want to allow this provider to offer this course and they click confirm")]
 
     public async Task ThenTheUserIsAskedToConfirmThatTheyWantToAllowThisProviderToOfferThisCourse()
@@ -144,6 +146,7 @@ public class ChangeCourseDetailsSteps
         await _academicProfessionalPage.VerifyResults(UKPRN,"no");
     }
 
+    [Given(@"it is confirmed that the provider with UKPRN ""(.*)"" has been added to the list")]
     [Then(@"it is confirmed that the provider with UKPRN ""(.*)"" has been added to the list")]
 
     public async Task ThenItIsConfirmedThatTheProviderWithUKPRNHasBeenAddedToTheList(string UKPRN)

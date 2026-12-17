@@ -239,10 +239,9 @@ public class MS_AddAndDelete_Steps
        await _selectAStandardPage.SelectAStandardAndFail(StandardName);
     }
 
-    [Then(@"^the provider can add a standard that it restricted but with a date in the future$")]
-    public async Task ThenTheProviderCanAddAStandardThatItRestrictedButWithADateInTheFuture()
+    [Then(@"^the provider can add a standard, ("".*""), that it restricted but with a date in the future$")]
+    public async Task ThenTheProviderCanAddAStandardThatItRestrictedButWithADateInTheFuture(string StandardName)
     {
-        StandardName = _context.Get<ManagingStandardsDataHelpers>().OralHealthPractitioner;
 
         await _selectAStandardPage.SelectAStandardAndContinue(StandardName);
 
