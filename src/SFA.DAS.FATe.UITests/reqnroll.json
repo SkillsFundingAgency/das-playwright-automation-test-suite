@@ -11,6 +11,7 @@
   "bindingAssemblies": [
     { "assembly": "SFA.DAS.Framework" },
     { "assembly": "SFA.DAS.DfeAdmin.Service" },
+    { "assembly": "SFA.DAS.AparAdmin.Service" },
     { "assembly": "SFA.DAS.ProviderLogin.Service" },
     { "assembly": "SFA.DAS.ManagingStandards.UITests" },
     { "assembly": "SFA.DAS.AparAdmin.UITests" }
