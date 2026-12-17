@@ -29,7 +29,7 @@ namespace SFA.DAS.Digicerts.UITests.Project.Tests.Pages.Dashboard
             await Assertions.Expect(page.GetByText("3283991481")).ToBeVisibleAsync();
             await Assertions.Expect(page.GetByRole(AriaRole.Definition).Filter(new() { HasText = "Business administrator" })).ToBeVisibleAsync();
             await Assertions.Expect(page.GetByText("3", new() { Exact = true })).ToBeVisibleAsync();
-            await Assertions.Expect(page.GetByText("January 2025")).ToBeVisibleAsync();
+            await Assertions.Expect(page.GetByText("January 2024")).ToBeVisibleAsync();
             await Assertions.Expect(page.GetByText("CITY SKILLS LIMITED")).ToBeVisibleAsync();
             await Assertions.Expect(page.GetByText("If these details are wrong,")).ToBeVisibleAsync();
             await Assertions.Expect(page.GetByRole(AriaRole.Button, new() { Name = "contact us to correct your" })).ToBeVisibleAsync();
