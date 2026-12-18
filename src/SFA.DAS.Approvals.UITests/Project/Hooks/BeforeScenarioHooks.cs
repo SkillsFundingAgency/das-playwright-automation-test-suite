@@ -48,6 +48,8 @@ namespace SFA.DAS.Approvals.UITests.Project.Hooks
         }
 
         [BeforeScenario(Order = 32)]
+        [Scope(Tag = "approvals")]
+        [Scope(Tag = "nservicebus")]
         public async Task StartAzureServiceBusHelper()
         {
             if (GlobalTestContext.ServiceBus is { IsRunning: true })

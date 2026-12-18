@@ -59,9 +59,11 @@ public abstract class CheckMultipleHomePage(ScenarioContext context) : BasePage(
 
         objectContext.SetDebugInformation($"Check that {string.Join(" OR ", PageTitles.Select(x => $"'{x}'"))} is displayed using Page title, Identifier '{Identifier}'");
 
-        objectContext.SetDebugInformation($"Navigated to page - {await page.TitleAsync()}");
+        await Assertions.Expect(page.Locator(Identifier)).Not.ToHaveCountAsync(0, new() { Timeout = 30000 });
 
         var list = await page.Locator(Identifier).AllTextContentsAsync();
+
+        objectContext.SetDebugInformation($"Navigated to page - {await page.TitleAsync()}");
 
         return list;
     }

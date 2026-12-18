@@ -6,7 +6,7 @@
 
         public override  async Task VerifyPage()    
         {
-            await Assertions.Expect(page.Locator(".govuk-heading-l").First).ToContainTextAsync("Choose a connection");
+            await Assertions.Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Choose a connection" })).ToBeVisibleAsync();
         }
 
 
