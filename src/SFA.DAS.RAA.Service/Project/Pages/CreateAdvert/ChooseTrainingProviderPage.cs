@@ -83,13 +83,13 @@ public class WhatWillTheApprenticeDoAtWorkPage(ScenarioContext context) : RaaBas
 {
     public override async Task VerifyPage()
     {
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("What will the apprentice do at work?");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("What will the apprentice do on a normal working day?");
     }    
 
     public async Task TriggerValidationErrorOnWhatApprenticeWillDo()
     {
         await page.GetByRole(AriaRole.Button, new() { Name = "Save and continue" }).ClickAsync();
-        await CheckValidationErrors("Enter what the apprentice will do at work");
+        await CheckValidationErrors("Enter what will the apprentice do on a normal working day");
     }
 
     public async Task<DescriptionPage> EnterShortDescriptionOfWhatApprenticeWillDo()

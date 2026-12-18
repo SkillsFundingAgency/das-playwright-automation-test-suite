@@ -19,7 +19,7 @@ public class ImportantDatesPage(ScenarioContext context) : RaaBasePage(context)
     public async Task TriggerValidationErrorsOnDates()
     {
         await page.GetByRole(AriaRole.Button, new() { Name = "Save and continue" }).ClickAsync();
-        await CheckValidationErrors("Enter an application closing date", "Enter when you expect the apprentice to start", "The start date must have a value");
+        await CheckValidationErrors("Enter an application closing date", "Enter an apprenticeship start date");
 
         var date = rAADataHelper.VacancyClosing;
 
