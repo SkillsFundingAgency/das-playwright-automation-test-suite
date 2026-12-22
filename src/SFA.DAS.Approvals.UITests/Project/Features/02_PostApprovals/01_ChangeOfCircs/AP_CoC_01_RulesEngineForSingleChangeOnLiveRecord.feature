@@ -33,10 +33,11 @@ Scenario: AP_CoC_01_Rules Engine For Single Change on LIVE record
 		| StartDate			| 2026-10-15        | 2026-10-15            |          400 | New and Old values cannot be the same                                               |
 		| StartDate			| 2026-10-15        | 2028-10-01            |          201 | The start date must be no later than one year after the end of the current teaching |
 		| StartDate			| 2026-10-15        | 2025-10-15            |          201 | The earliest start date you can use is 08 2026                                      |
-		| TrainingPrice		| -                 | 10000					|          201 | EmployerApprovalRequested                                                           |	
+		| TrainingPrice		| -                 | 100					|          201 | AutoApproved                                                           |	
+		| AssessmentPrice	| -                 | 100					|          201 | AutoApproved                                                           |	
 		| TrainingPrice		| -                 | 0						|          201 | The price change has a trainingPrice of zero or less                                                           |	
-		| AssessmentPrice	| -                 | 10000					|          201 | EmployerApprovalRequested                                                           |	
 		| AssessmentPrice	| -                 | 99999					|          201 | The total cost must be £100,000 or less                                                           |	
-
+		| AssessmentPrice	| -                 | 10000					|          201 | EmployerApprovalRequested                                                           |	
+		| TrainingPrice		| -                 | 10000					|          201 | EmployerApprovalRequested                                                           |	
 
 		
