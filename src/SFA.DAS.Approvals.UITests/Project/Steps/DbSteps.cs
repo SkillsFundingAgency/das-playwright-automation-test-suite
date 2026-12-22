@@ -174,20 +174,25 @@ namespace SFA.DAS.Approvals.UITests.Project.Steps
             await FindApprenticeFromDbAndSaveItInTheContext(EmployerType.Levy, additionalWhereFilter);
         }
 
-        [Given(@"^a Live AU learner record exists with Firstname: ""(.*)"" and LastName: ""(.*)""")]
-        [Given(@"^a Live apprenticeship record exists for learner with Firstname: ""(.*)"" and LastName: ""(.*)""")]
-        public async Task GivenALiveApprenticeshipRecordExistsForLearnerWithFirstnameAndLastName(string firstname, string lastname)
+
+        [Given(@"^a ""([^""]*)"" AU learner record exists with Firstname: ""([^""]*)"" and LastName: ""([^""]*)""")]
+        [Given(@"^a ""(.*)"" AU record exists for learner with Firstname: ""(.*)"" and LastName: ""(.*)""")]
+        [Given(@"^a ""(.*)"" apprenticeship record exists for learner with Firstname: ""(.*)"" and LastName: ""(.*)""")]
+        public async Task GivenAApprenticeshipRecordExistsForLearnerWithFirstnameAndLastName(string status, string firstname, string lastname)
         {
             listOfApprenticeship = new List<Apprenticeship>();
             var additionalWhereFilter = $"AND a.FirstName = '{firstname}' AND a.LastName = '{lastname}'";
             await FindApprenticeFromDbAndSaveItInTheContext(EmployerType.Levy, additionalWhereFilter);
 
-            //reset the payment status to 1 (Live):
-            await commitmentsDbSqlHelper.ResetPaymentStatus(listOfApprenticeship.FirstOrDefault().ApprenticeDetails.ApprenticeshipId);
+            if(status == "Live")
+            {
+                await commitmentsDbSqlHelper.ResetPaymentStatus(listOfApprenticeship.FirstOrDefault().ApprenticeDetails.ApprenticeshipId);
+            }
 
             //clear CoC requests:
             await commitmentsDbSqlHelper.ClearCocRequestInCommitmentsDb(listOfApprenticeship.FirstOrDefault().ApprenticeDetails.ApprenticeshipId);
         }
+
 
         [Given(@"a learner record stopped via ILR with startdate of <(.*)> months and endDate of <\+(.*)> months from current date$")]
         public async Task GivenALearnerRecordStoppedViaILRExistsWithStartdateOfMonthsAndEndDateOfMonthsFromCurrentDate(int startDateFromNow, int endDateFromNow)

@@ -17,7 +17,7 @@ Data Requirements:
 
 @regression
 Scenario: AP_SC_06a_Verify Learning Paused Event marks the apprenticeship as Paused
-    Given a Live apprenticeship record exists for learner with Firstname: "DoNotUse_TestData" and LastName: "ChangeApprenticeStatus_Paused"
+    Given a "Live" apprenticeship record exists for learner with Firstname: "DoNotUse_TestData" and LastName: "ChangeApprenticeStatus_Paused"
 	When LearningPausedEvent is received for the apprentice
     Then provider verifies that record is set as "Paused" in Provider portal
     And employer verifies that record has been "Paused" in Employer portal

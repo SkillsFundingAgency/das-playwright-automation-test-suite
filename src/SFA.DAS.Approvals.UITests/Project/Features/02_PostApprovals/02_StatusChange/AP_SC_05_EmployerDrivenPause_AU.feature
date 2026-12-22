@@ -17,5 +17,5 @@ Data Requirements:
 
 @regression
 Scenario: AP_SC_05_Verify employer can pause/freeze provider payments for AU learner via UI    
-	Given a Live AU learner record exists with Firstname: "DoNotUse_TestData" and LastName: "EmployerDrivenPauseAuLearner"
+	Given a "Live" AU learner record exists with Firstname: "DoNotUse_TestData" and LastName: "EmployerDrivenPauseAuLearner"
 	Then employer cannot pause this AU record

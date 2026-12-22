@@ -16,7 +16,7 @@ Data Requirements:
 
 #@regression
 Scenario: AP_SC_07_Verify Learning Paused Event marks the apprenticeship as Paused
-	Given a Live AU learner record exists with Firstname: "DoNotUse_TestData" and LastName: "ChangeAuLearnerStatus_Paused"
+	Given a "Live" AU learner record exists with Firstname: "DoNotUse_TestData" and LastName: "ChangeAuLearnerStatus_Paused"
 	When LearningPausedEvent is received for the apprentice
 	Then it does not change the status of AU record to paused
 	And Provider verifies that recrod status stays as "Live"

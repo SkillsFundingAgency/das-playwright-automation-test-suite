@@ -17,7 +17,7 @@ Data Requirements:
 
 @regression
 Scenario: AP_SC_03a_Verify Learning Withdrawal Event marks the AU learner as Stopped
-	Given a Live AU learner record exists with Firstname: "DoNotUse_TestData" and LastName: "ChangeStatusAuLearner"
+	Given a "Live" AU learner record exists with Firstname: "DoNotUse_TestData" and LastName: "ChangeStatusAuLearner"
 	When LearningWithdrawnEvent is received for the apprentice
 	Then Commitments db is updated with the correct reason code and stop date
     And provider verifies that record is set as "Stopped" in Provider portal

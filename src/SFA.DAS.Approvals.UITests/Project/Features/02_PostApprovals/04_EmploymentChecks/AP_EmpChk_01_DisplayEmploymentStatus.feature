@@ -26,7 +26,7 @@ Data Requirements:
 
 @regression
 Scenario: AP_EmpChk_01_Display Employment Verfication Status
-	Given a Live apprenticeship record exists for learner with Firstname: "DoNotUse_TestData" and LastName: "EmploymentChecks"
+	Given a "Live" apprenticeship record exists for learner with Firstname: "DoNotUse_TestData" and LastName: "EmploymentChecks"
 	When Employement verification checks are "pending" for the apprentice
 	And EmployerVerificationSyncSchedule job is executed and value of employment status remains 0 in commitments db
 	Then employer verifies that Employment Verification section is "blank" 

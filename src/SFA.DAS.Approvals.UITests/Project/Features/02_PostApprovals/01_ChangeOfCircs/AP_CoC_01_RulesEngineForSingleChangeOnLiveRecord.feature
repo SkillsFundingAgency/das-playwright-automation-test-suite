@@ -17,7 +17,7 @@ Data Requirements:
 @api
 @postapprovals
 Scenario: AP_CoC_01_Rules Engine For Single Change on LIVE record
-	Given a Live apprenticeship record exists for learner with Firstname: "DoNotUse_TestData" and LastName: "CoCApprentice1"
+	Given a "Live" apprenticeship record exists for learner with Firstname: "DoNotUse_TestData" and LastName: "CoCApprentice1"
 	Given the apprenticeship record has following initial values:
 		| FirstName         | LastName       | TrainingCode | Cost | TrainingPrice | EndPointAssessmentPrice | StartDate | ActualStartDate | EndDate    | DateOfBirth | EMail                             |
 		| DoNotUse_TestData | CoCApprentice1 |          274 | 5500 |          5000 |                     500 | 2026-10-01| 2026-10-15      | 2029-10-01 | 2000-01-01  | 6152854759@l38cxwya.mailosaur.net |
