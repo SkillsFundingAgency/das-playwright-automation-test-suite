@@ -4,9 +4,7 @@ public class CheckYourDetailsPage(ScenarioContext context) : EmployerPortalBaseP
 {
     public override async Task VerifyPage()
     {
-        var list = await page.Locator(".govuk-heading-xl").AllTextContentsAsync();
-
-        VerifyPage(list, "Check your details");
+        await Assertions.Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Check your details", Exact = true })).ToBeVisibleAsync();
     }
 
     public async Task<OrganisationHasBeenAddedPage> ClickYesContinueButton()

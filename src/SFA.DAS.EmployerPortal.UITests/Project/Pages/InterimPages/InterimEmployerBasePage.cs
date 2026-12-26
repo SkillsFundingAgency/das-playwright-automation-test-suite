@@ -190,7 +190,13 @@ public abstract class InterimEmployerBasePage : Navigate
 
     protected async Task NavigateToSettings(string name)
     {
-        await page.GetByRole(AriaRole.Link, new() { Name = "Settings" }).ClickAsync();
+        // The header script closes all dropdowns on window 'load', so clicking Settings before then gets undone.
+        await page.WaitForLoadStateAsync(LoadState.Load, new PageWaitForLoadStateOptions { Timeout = 60000 });
+
+        var settings = page.GetByRole(AriaRole.Link, new() { Name = "Settings" });
+
+        await settings.ClickAsync();
+
         await page.GetByRole(AriaRole.Link, new() { Name = name }).ClickAsync();
     }
 }
